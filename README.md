@@ -39,8 +39,7 @@ happening. Everything still works, and the pictures are the same; they take long
 
 ## Recommended specs
 
-- Graphics that support DirectX 11. Either kind will do: a separate graphics card, or the
-  graphics built into the processor ("integrated graphics", which is what most laptops have).
+- A graphics adapter that supports DirectX 11: either an iGPU or a discrete video card.
   Intel's built-in graphics from 2012 on have it, AMD's cards from 2009 on and NVIDIA's from
   2010 on. If your PC has both kinds, the program uses the faster one.
 - A mouse with a wheel. (Without one, the + and - keys zoom in and out, and so does holding

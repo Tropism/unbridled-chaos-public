@@ -1,5 +1,6 @@
 // Pictures of any size, drawn a tile at a time.
 #include "FieldCheck.h"
+#include "Heavy.h"
 
 #include "core/Image.h"
 #include "kit/Export.h"
@@ -749,6 +750,7 @@ TEST_CASE("attractors: the clock, the launch button, bookmarks and the two point
 }
 
 TEST_CASE("export: a count of points comes out the same in tiles as in one piece") {
+    if (leftToAGraphicsCard()) return;
     // Every tile of an attractor picture starts from the same scattering of points and throws the same
     // number of them, so each pixel's count is the same whichever tile it is in.
     Exporter exporter("density");
@@ -781,6 +783,7 @@ TEST_CASE("export: a count of points comes out the same in tiles as in one piece
 }
 
 TEST_CASE("export: the chaos game comes out the same in tiles as in one piece") {
+    if (leftToAGraphicsCard()) return;
     // Every tile starts from the same points and throws the same dice for them, so each pixel's count
     // is the same whichever tile it is in. (Were the dice different for each tile, the grain would
     // change at the joins.)
@@ -847,6 +850,7 @@ TEST_CASE("export: the chaos game comes out the same in tiles as in one piece") 
 }
 
 TEST_CASE("export: the magnets' map comes out the same in tiles as in one piece") {
+    if (leftToAGraphicsCard()) return;
     Exporter exporter("magnets");
     const int width = 600, height = 400;
     SUBCASE("the opening view, single precision") {
@@ -915,6 +919,7 @@ TEST_CASE("export: a turtle's drawing comes out the same in tiles as in one piec
 }
 
 TEST_CASE("export: the Buddhabrot comes out the same in tiles as in one piece") {
+    if (leftToAGraphicsCard()) return;
     // Every tile starts from the same points at the same go, and a point picks its numbers by its
     // own number and the go: so the very same runs light every tile.
     Exporter exporter("buddhabrot");
@@ -952,6 +957,7 @@ TEST_CASE("export: the Buddhabrot comes out the same in tiles as in one piece") 
 }
 
 TEST_CASE("export: a Lyapunov fractal comes out the same in tiles as in one piece") {
+    if (leftToAGraphicsCard()) return;
     // In chaos no two workings-out of a point agree to the last digit, a tile's and the whole
     // picture's included: the exponent measured over a few hundred goes differs by a few
     // hundredths, which is a few levels of colour. So these pictures are measured for long
@@ -996,6 +1002,7 @@ TEST_CASE("export: a Lyapunov fractal comes out the same in tiles as in one piec
 }
 
 TEST_CASE("export: a toy universe comes out the same in tiles as in one piece, at the same generation") {
+    if (leftToAGraphicsCard()) return;
     Exporter exporter("universes");
     REQUIRE(exporter.module->smoothsItself());
     const int width = 600, height = 400;
@@ -1027,6 +1034,7 @@ TEST_CASE("export: a toy universe comes out the same in tiles as in one piece, a
 }
 
 TEST_CASE("export: the bifurcation diagram comes out the same in tiles as in one piece") {
+    if (leftToAGraphicsCard()) return;
     // A tile's runs are the very runs the whole picture would have had in those columns (they go by
     // their column in the whole picture), counted for as many goes and drawn as bright.
     Exporter exporter("bifurcation");
@@ -1081,6 +1089,7 @@ TEST_CASE("export: the bifurcation diagram comes out the same in tiles as in one
 }
 
 TEST_CASE("export: the forgeries come out the same in tiles as in one piece") {
+    if (leftToAGraphicsCard()) return;
     Exporter exporter("forgeries");
     const int width = 600, height = 400;
     SUBCASE("each of the four pictures, as it opens") {
@@ -1114,6 +1123,7 @@ TEST_CASE("export: the forgeries come out the same in tiles as in one piece") {
 }
 
 TEST_CASE("export: a fractal flame comes out the same in tiles as in one piece") {
+    if (leftToAGraphicsCard()) return;
     // As for the chaos game: every tile starts from the same points and throws the same dice.
     Exporter exporter("flames");
     REQUIRE(exporter.module->smoothsItself());
@@ -1278,6 +1288,7 @@ TEST_CASE("export: a flame's colours go by the moves the point took") {
 }
 
 TEST_CASE("export: the Mandelbulb comes out the same in tiles as in one piece") {
+    if (leftToAGraphicsCard()) return;
     // Its tiles all keep the one view and are each told which part of it they are (Frame::crop);
     // every pixel's line of sight is followed from the same camera, so a tile's pixels are the
     // whole picture's but for the last digit of where a line just catches or just misses an edge.

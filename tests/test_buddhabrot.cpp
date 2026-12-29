@@ -1,6 +1,7 @@
 // The Buddhabrot: the sums, and the picture the graphics card builds up against the same thing
 // counted on the processor.
 #include "FieldCheck.h"
+#include "Heavy.h"
 #include "buddhabrot/Orbits.h"
 
 #include <algorithm>
@@ -174,6 +175,7 @@ TEST_CASE("buddhabrot: where c is picked from") {
 }
 
 TEST_CASE("buddhabrot: the picture the card builds up is the one the processor counts") {
+    if (leftToAGraphicsCard()) return;
     // The card keeps a million runs going at once, in floats, each picking its next c by a recipe of
     // its own; here they are run one after another in doubles, c picked by another generator
     // altogether. No two such counts light the same places in the same order, but both fill in
@@ -240,6 +242,7 @@ TEST_CASE("buddhabrot: the picture the card builds up is the one the processor c
 }
 
 TEST_CASE("buddhabrot: turned upright it is the same picture, turned") {
+    if (leftToAGraphicsCard()) return;
     // The same runs, each place shown a quarter turn round: a square picture of the one is the
     // other's, turned. (All but exactly: a place on the very edge of a pixel may be counted next door.)
     Graphics graphics;

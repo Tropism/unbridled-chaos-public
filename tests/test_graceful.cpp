@@ -178,10 +178,19 @@ TEST_CASE("graceful: work on the processor that is no longer wanted is dropped a
 TEST_CASE("graceful: the graphics can be made out to be less than they are, and say what they are") {
     Environment plainAdapter(L"UC_ADAPTER", nullptr);
     SUBCASE("without double precision") {
+        // (Nothing else is made out to be different: on a PC with no graphics card the program
+        // falls back to Windows' software graphics with or without the pretence.)
+        bool fallsBackAnyway = false;
+        {
+            Environment none(L"UC_PRETEND", nullptr);
+            uc::Gpu plain;
+            REQUIRE(plain.create(nullptr, false));
+            fallsBackAnyway = plain.fellBack();
+        }
         Lesser lesser(L"no-doubles");
         CHECK_FALSE(lesser.gpu.doubles());
         CHECK_FALSE(lesser.gpu.extendedDoubles());
-        CHECK_FALSE(lesser.gpu.fellBack());  // (nothing else is made out to be different)
+        CHECK(lesser.gpu.fellBack() == fallsBackAnyway);
     }
     SUBCASE("without the rest of double precision") {
         Lesser lesser(L"no-extended-doubles");
@@ -295,18 +304,31 @@ TEST_CASE("graceful: a view that keeps moving is shown as it goes, a rough pass 
         frame.height = height;
         std::vector<uint8_t> before = drawnInFrames(*module, context, scene, width, height);
 
-        // Sixty frames, each three pixels further along than the last.
+        // Sixty frames, each three pixels further along than the last and a sixtieth of a second
+        // after it, as a window shows them. On a graphics card the picture must have changed in
+        // twenty of them. Where Windows works the pictures out on the processor as well, with
+        // other tests running beside this one, the processor can be too busy for that, fault or
+        // no fault (tried: 2 changes in 60 frames on two crowded cores): there the view goes on
+        // moving until twenty changes have been seen, for twenty seconds at most.
         frame.moving = true;
         const double step = 3.0 * scene.view.height / height;
-        int changes = 0;
+        int changes = 0, frames = 0;
         std::vector<uint8_t> shown;
-        for (int i = 0; i < 60; ++i) {
+        const auto began = std::chrono::steady_clock::now();
+        auto goOn = [&]() {
+            if (frames < 60) return true;
+            return lesser.gpu.software() && changes < 20 && std::chrono::steady_clock::now() - began < std::chrono::seconds(20);
+        };
+        for (; goOn(); ++frames) {
+            std::this_thread::sleep_until(began + std::chrono::microseconds(16667) * frames);
             scene.view.x += step;
             REQUIRE(module->render(context, scene, frame) != uc::Drawn::Failed);
             REQUIRE(lesser.gpu.read(target, shown));
             if (shown != before) ++changes;
             before = shown;
         }
+        MESSAGE(std::string(id) << ": the picture changed in " << changes << " of " << frames << " frames, which took "
+                                << std::chrono::duration<double>(std::chrono::steady_clock::now() - began).count() << " s");
         CAPTURE(changes);
         // (The fault this is here for: work begun afresh every frame, and the first picture left up throughout.)
         CHECK(changes >= 20);
@@ -468,7 +490,8 @@ TEST_CASE("graceful: a deep picture worked out on the processor is the picture t
 }
 
 TEST_CASE("graceful: without double precision every module still draws, and those the processor helps say so") {
-    Environment plainAdapter(L"UC_ADAPTER", nullptr);
+    // (On the graphics the run was asked to use: where they are Windows' software graphics, the
+    // program must know it, since it then waits far longer for a picture.)
     Environment plainRun(L"UC_PRETEND", nullptr);
     uc::ModuleRegistry registry;
     uc::registerAllModules(registry);
@@ -483,6 +506,8 @@ TEST_CASE("graceful: without double precision every module still draws, and thos
     int unable = 0;
     for (const auto& module : registry.modules()) {
         CAPTURE(module->info().id);
+        CAPTURE(lesser.gpu.adapterName());
+        CAPTURE(lesser.gpu.software());
         const std::string why = module->cannotDraw(context);
         uc::Scene scene = module->defaultScene();
         module->tidy(scene);

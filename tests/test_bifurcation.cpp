@@ -2,6 +2,7 @@
 // not taken on trust), the picture the graphics card counts against the same thing counted on the
 // processor, and how the module looks after its two pictures and their views.
 #include "FieldCheck.h"
+#include "Heavy.h"
 #include "bifurcation/Maps.h"
 
 #include <algorithm>
@@ -456,6 +457,7 @@ TEST_CASE("bifurcation: the goes before counting are goes the runs are given to 
 }
 
 TEST_CASE("bifurcation: a canvas used for other sizes and settings between gives the same picture again") {
+    if (leftToAGraphicsCard()) return;
     Graphics graphics;
     uc::RenderContext context{graphics.gpu, graphics.shaders};
     uc::ModuleRegistry registry;
@@ -507,6 +509,7 @@ TEST_CASE("bifurcation: a canvas used for other sizes and settings between gives
 }
 
 TEST_CASE("bifurcation: a picture at rest is the same however the view came to it") {
+    if (leftToAGraphicsCard()) return;
     // While the view moves, the runs are kept from frame to frame and counted at once; at rest they
     // are started afresh. So the finished picture owes nothing to what was looked at before.
     Graphics graphics;

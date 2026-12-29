@@ -2,6 +2,7 @@
 // worlds), the worlds the graphics card steps against the same worlds stepped on the processor,
 // cell for cell, and the module's clock, buttons and settings.
 #include "FieldCheck.h"
+#include "Heavy.h"
 #include "core/Image.h"
 #include "kit/Palette.h"
 #include "universes/Rules.h"
@@ -805,6 +806,7 @@ TEST_CASE("universes: the clock, the buttons and the settings") {
 }
 
 TEST_CASE("universes: a world on screen carries on, goes back to its start, and is drawn in colour") {
+    if (leftToAGraphicsCard()) return;
     Toy toy;
     uc::Gpu& gpu = toy.graphics.gpu;
     const int width = 512, height = 288;

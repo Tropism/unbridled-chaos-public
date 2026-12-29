@@ -873,3 +873,13 @@ runs four tests:
 - `pictures`: draws each scene in `tests/reference/` with the real program and compares it with the PNG
   saved beside it (`tools/check_reference.cmake`). The same graphics card draws the same picture exactly,
   so the allowance is tiny; another card or a new driver may need the pictures looked at and saved afresh.
+  With the graphics chosen by hand (`UC_ADAPTER` set), `build.ps1 -Test` leaves this one out.
+
+Where there is no graphics card, Windows works the pictures out on the processor (`UC_ADAPTER=software`),
+and a few of the tests then take minutes each. `UC_TESTS=quick` in the environment as well makes those
+pass themselves over, saying so (`leftToAGraphicsCard` in `tests/Heavy.h`: a test that takes more than
+about ten seconds that way asks it first), and gives the package script a lighter trial of the zip.
+A test that writes a video asks first whether this Windows can (`canSaveVideos` in
+`tests/VideoCheck.h`). That is how the program is built and tested on GitHub's machines, by
+`.github/workflows/build.yml`: every push is built, tested the quick way and packed, and the push of
+a tag that is the program's version also makes a draft of a release with the zip on it.

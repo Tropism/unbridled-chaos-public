@@ -111,7 +111,7 @@ bool Gpu::create(HWND hwnd, bool debugLayer) {
             each->GetDesc1(&desc);
             here += (here.empty() ? "" : ", ") + toUtf8(desc.Description);
             if (lowered(desc.Description).find(wanted) != std::wstring::npos)
-                candidates.push_back({each, (desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) != 0});
+                candidates.push_back({each, softwareAdapter(desc.VendorId, desc.DeviceId, desc.Flags)});
         }
         if (candidates.empty()) {
             failure_ = "No graphics adapter in this PC has \"" + toUtf8(wanted) + "\" in its name. The ones it has are: " + here +
@@ -131,14 +131,14 @@ bool Gpu::create(HWND hwnd, bool debugLayer) {
                 DXGI_ADAPTER_DESC1 desc;
                 preferred->GetDesc1(&desc);
                 first = desc.AdapterLuid;
-                if (!(desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE)) candidates.push_back({preferred, false});
+                if (!softwareAdapter(desc.VendorId, desc.DeviceId, desc.Flags)) candidates.push_back({preferred, false});
             }
             ComPtr<IDXGIAdapter1> each;
             for (UINT i = 0; SUCCEEDED(factory_->EnumAdapters1(i, &each)) && each; ++i) {
                 DXGI_ADAPTER_DESC1 desc;
                 each->GetDesc1(&desc);
                 const bool same = preferred && desc.AdapterLuid.LowPart == first.LowPart && desc.AdapterLuid.HighPart == first.HighPart;
-                if (!same && !(desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE)) candidates.push_back({each, false});
+                if (!same && !softwareAdapter(desc.VendorId, desc.DeviceId, desc.Flags)) candidates.push_back({each, false});
             }
         }
         if (!pretends(L"no-graphics")) candidates.push_back(softwareOne());

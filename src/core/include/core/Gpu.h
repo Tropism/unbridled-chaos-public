@@ -60,6 +60,13 @@ public:
     const std::string& adapterName() const { return adapterName_; }
     // Drawing is done by Windows' software graphics, on the processor: everything works, slowly.
     bool software() const { return software_; }
+    // Whether an adapter, by what Windows says of it, is its software graphics. Windows marks the
+    // one it always has with a flag (2). Where a PC's own graphics have no working driver (and in
+    // a virtual machine with none at all) the first adapter is the same thing without the mark,
+    // known by who made it and what it is: Microsoft's (0x1414) "Basic Render Driver" (0x8c).
+    static bool softwareAdapter(unsigned vendor, unsigned device, unsigned flags) {
+        return (flags & 2u) != 0 || (vendor == 0x1414u && device == 0x8cu);
+    }
     // ...and nobody asked for that: no graphics adapter in the PC could run the program.
     bool fellBack() const { return fellBack_; }
     // Whether shaders may use double-precision numbers on this graphics card.

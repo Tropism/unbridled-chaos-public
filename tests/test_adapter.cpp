@@ -68,3 +68,18 @@ TEST_CASE("adapter: a name far too long to be one is still a name asked for, and
     uc::Gpu gpu;
     CHECK_FALSE(gpu.create(nullptr, false));
 }
+
+TEST_CASE("adapter: Windows' software graphics are known for what they are, marked or not") {
+    // Marked as software, whoever's they are.
+    CHECK(uc::Gpu::softwareAdapter(0x1414, 0x8c, 2));
+    CHECK(uc::Gpu::softwareAdapter(0x1234, 0x5678, 2));
+    // Unmarked: what a PC with no working graphics driver, or a virtual machine, has for its first
+    // adapter. Taken for a card, the program would give up on it after ten seconds of a slow picture
+    // and never tell the user why everything is slow.
+    CHECK(uc::Gpu::softwareAdapter(0x1414, 0x8c, 0));
+    // A real card of any make is not: NVIDIA's, AMD's, Intel's, and Microsoft's own other devices.
+    CHECK_FALSE(uc::Gpu::softwareAdapter(0x10de, 0x2705, 0));
+    CHECK_FALSE(uc::Gpu::softwareAdapter(0x1002, 0x164e, 0));
+    CHECK_FALSE(uc::Gpu::softwareAdapter(0x8086, 0x8c, 0));
+    CHECK_FALSE(uc::Gpu::softwareAdapter(0x1414, 0x8d, 0));
+}

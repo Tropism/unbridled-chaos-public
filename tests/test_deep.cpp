@@ -1,4 +1,5 @@
 // Deep zoom: the reference path, and the deep shader against sums done with every digit kept.
+#include "Heavy.h"
 #include "mandelbrot/DeepReference.h"
 #include "mandelbrot/Formula.h"
 
@@ -479,6 +480,7 @@ TEST_CASE("deep zoom: what plain numbers cannot say is left unsaid") {
 }
 
 TEST_CASE("deep zoom: a picture being saved from one deep place does not hold up the window at another") {
+    if (leftToAGraphicsCard()) return;
     Graphics graphics;
     uc::RenderContext context{graphics.gpu, graphics.shaders};
     uc::ModuleRegistry registry;
@@ -655,6 +657,7 @@ TEST_CASE("deep path: higher powers and Julia sets' paths can be followed by han
 }
 
 TEST_CASE("deep zoom: Julia sets and higher powers agree with sums done in long numbers, hundreds of digits down") {
+    if (leftToAGraphicsCard()) return;
     Graphics graphics;
     uc::RenderContext context{graphics.gpu, graphics.shaders};
     uc::ModuleRegistry registry;

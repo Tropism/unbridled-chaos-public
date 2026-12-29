@@ -122,7 +122,19 @@ try {
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
     if ($Test) {
-        & $ctest --test-dir $build -C $Config --output-on-failure -j 8
+        if ($env:UC_ADAPTER) {
+            # The saved pictures are one make of graphics card's, and another's differ in the last
+            # digit: with the graphics chosen by hand, that comparison is left out.
+            Write-Host "UC_ADAPTER is set ($($env:UC_ADAPTER)): the 'pictures' test, which compares with pictures saved from other graphics, is left out."
+            if ($env:UC_TESTS -eq 'quick' -and $env:UC_ADAPTER -eq 'software') {
+                $over = @(Select-String -Path (Join-Path $root 'tests\*.cpp') -Pattern 'if \(leftToAGraphicsCard\(\)\) return;').Count
+                Write-Host "UC_TESTS is set (quick): the $over unit tests that take minutes without a graphics card pass themselves over. They are NOT run."
+            }
+            & $ctest --test-dir $build -C $Config --output-on-failure -j 8 -E '^pictures$'
+        } else {
+            if ($env:UC_TESTS) { Write-Host "UC_TESTS is set ($($env:UC_TESTS)) but UC_ADAPTER is not 'software': it changes nothing, and every test runs." }
+            & $ctest --test-dir $build -C $Config --output-on-failure -j 8
+        }
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
     if ($Package) {

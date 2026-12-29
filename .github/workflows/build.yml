@@ -1,0 +1,108 @@
+# Builds Unbridled Chaos on GitHub's own machines whenever something is pushed here, runs the
+# tests that can run there, and makes the zip that is given to people. Pushing a tag named after
+# the program's version (Beta-0, Beta-1, ...) also makes a draft of a release with the zip on
+# it, for a person to read over and publish.
+name: Build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['Beta-*']
+    # (A change to the pages about the program alone builds nothing. The notes inside the
+    # program are part of it, and build. A tag always builds.)
+    paths-ignore: ['*.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test and pack
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      # GitHub's machines have no graphics card, so Windows works the pictures out on the
+      # processor. That differs in the last digit, so the test that compares with saved
+      # pictures is left out (build.ps1 does that by itself when this is set).
+      UC_ADAPTER: software
+      # It is also far slower: the few tests that take minutes that way pass themselves
+      # over, and the zip is tried on a few scenes of each kind and not on all of them.
+      UC_TESTS: quick
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: A tag must be the program's version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $text = Get-Content -Raw src/core/include/core/Version.h
+          if ($text -notmatch '#define\s+UC_VERSION\s+"([^"]+)"') { throw 'No UC_VERSION in Version.h.' }
+          if ($Matches[1] -cne $env:TAG) { throw "The tag is $env:TAG and the program says it is $($Matches[1])." }
+
+      - name: Build
+        timeout-minutes: 20
+        shell: cmd
+        run: build.cmd
+
+      - name: What this machine has
+        # Which graphics the program would choose here if left to itself, and whether this
+        # Windows can save videos (the tests that write one say so when it cannot).
+        timeout-minutes: 5
+        shell: cmd
+        env:
+          UC_ADAPTER: ''
+        run: |
+          build\Release\UnbridledChaos.exe --render src\modules\mandelbrot\places\01-seahorse-valley.json --out "%RUNNER_TEMP%\home.png" --size 160x90 --log "%RUNNER_TEMP%\home.log" || exit /b 1
+          type "%RUNNER_TEMP%\home.log"
+          build\Release\uc_tests.exe -tc="video: a file written*" -d
+
+      - name: Test
+        timeout-minutes: 20
+        shell: cmd
+        run: build.cmd -Test
+
+      - name: Pack, and try the zip by itself
+        timeout-minutes: 20
+        shell: cmd
+        run: build.cmd -Package
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: UnbridledChaos
+          path: build/package/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Draft a release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Fetch the zip the build made
+        run: gh run download ${{ github.run_id }} --name UnbridledChaos --dir zip
+
+      - name: Draft the release
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "There is already a release, or a draft of one, for $TAG. The build does not overwrite one: delete it first, or change it by hand."
+            exit 1
+          fi
+          gh release create "$TAG" zip/*.zip --verify-tag --draft --prerelease --title "Unbridled Chaos $TAG" --notes "A draft made by the build. Write the notes before publishing it."

@@ -66,5 +66,9 @@ usual causes:
   The tests of the pictures compare against ones made on an NVIDIA card, and other graphics
   differ from those in the last digit, so that one test is expected to fail elsewhere.
 - `build.cmd -Package` makes the zip that a release carries, and tries it from an empty folder.
+- `UC_ADAPTER` in the environment chooses the graphics (`software`, or part of a card's name);
+  `build.cmd -Test` then leaves the comparison with saved pictures out. `UC_TESTS=quick`, with
+  `UC_ADAPTER=software`, passes over the few tests that take minutes without a graphics card.
+  GitHub builds every push that way: `.github/workflows/build.yml`.
 - Sources are found by glob: after adding a file, touch `CMakeLists.txt`.
 - `docs/ARCHITECTURE.md` describes the layers and how to add a fractal of your own.

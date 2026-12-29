@@ -267,6 +267,7 @@ TEST_CASE("video saver: a turn goes once round, the points moving, and the colou
 }
 
 TEST_CASE("video saver: a journey ends up as a video file whose frames are the journey") {
+    if (!canSaveVideos()) return;
     Filming filming;
     uc::Module& module = filming.module("mandelbrot");
     const fs::path folder = freshFolder("video-journey");
@@ -336,6 +337,7 @@ TEST_CASE("video saver: a journey ends up as a video file whose frames are the j
 }
 
 TEST_CASE("video saver: a video given a name goes there, and leaves a scene file of that name alone") {
+    if (!canSaveVideos()) return;
     Filming filming;
     uc::Module& module = filming.module("mandelbrot");
     const fs::path folder = freshFolder("video-named");
@@ -375,6 +377,7 @@ TEST_CASE("video saver: a video given a name goes there, and leaves a scene file
 }
 
 TEST_CASE("video saver: cancelling leaves nothing behind, and what cannot be made is refused with a reason") {
+    if (!canSaveVideos()) return;
     Filming filming;
     uc::Module& module = filming.module("mandelbrot");
     const fs::path folder = freshFolder("video-cancel");
@@ -419,6 +422,7 @@ TEST_CASE("video saver: cancelling leaves nothing behind, and what cannot be mad
 }
 
 TEST_CASE("video saver: a thing in space is filmed with its points moving") {
+    if (!canSaveVideos()) return;
     Filming filming;
     uc::Module& module = filming.module("attractors");
     const fs::path folder = freshFolder("video-turn");

@@ -67,7 +67,10 @@ struct Family {
         const Agreement a = compareField(*module, context, scene, 160, 90, grain, allowed, coarseness);
         CHECK(a.steady > a.pixels * steadyShare);
         CHECK(a.highest - a.lowest > spread);
-        CHECK(a.different - a.undecided == 0);  // where both say "outside", they give the same value
+        // Where both say "outside", they give the same value. (Windows' software graphics work some
+        // sums out a hair differently from any card, a higher power among them: there, one steady
+        // pixel in a thousand may be out.)
+        CHECK(a.different - a.undecided <= (graphics.gpu.software() ? a.steady / 1000 : 0));
         CHECK(a.undecided <= a.steady * undecidedShare);
         return a;
     }

@@ -2,6 +2,7 @@
 // known about the pictures, and the picture the graphics card builds up against the same game played
 // on the processor.
 #include "FieldCheck.h"
+#include "Heavy.h"
 #include "chaosgame/Games.h"
 
 #include <algorithm>
@@ -408,6 +409,7 @@ TEST_CASE("chaos game: wherever the point starts, the same throws bring it to th
 }
 
 TEST_CASE("chaos game: the picture the card builds up is the one the processor counts") {
+    if (leftToAGraphicsCard()) return;
     // The card plays a million points at once with its own dice, in floats; here one point is played
     // four million times by Games.h, in doubles. No two such runs land in the same places in the same
     // order, but both fill in the same picture: the share of landings each part of it gets must agree.

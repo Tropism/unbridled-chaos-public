@@ -1,6 +1,9 @@
 // Reading a video file back, for the tests: through Windows' own decoder (Media Foundation).
 #pragma once
 #include "core/Image.h"
+#include "core/Video.h"
+
+#include "doctest.h"
 
 #include <windows.h>
 
@@ -11,6 +14,37 @@
 
 #include <cstdlib>
 #include <filesystem>
+#include <string>
+
+// Whether this Windows has what videos are saved with, looked for here in the tests' own way and
+// not by asking the program.
+inline bool windowsHasMediaFoundation() {
+    for (const wchar_t* needed : {L"mfplat.dll", L"mfreadwrite.dll"}) {
+        const HMODULE found = LoadLibraryExW(needed, nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+        if (!found) return false;
+        FreeLibrary(found);
+    }
+    return true;
+}
+
+// Whether this Windows can save videos at all. Some cannot (the "N" editions, and a Windows Server
+// without its media feature): a test that writes a video asks first, says so and passes itself over
+// there. What the program does on such a Windows has a test of its own, which runs everywhere.
+// Where Windows has what it takes and the program says it cannot, that is a failure, not a passing
+// over: otherwise a fault in the asking would quietly switch every video test off.
+inline bool canSaveVideos() {
+    std::string why;
+    if (uc::videoAvailable(why)) return true;
+    wchar_t pretend[512] = {};
+    GetEnvironmentVariableW(L"UC_PRETEND", pretend, 512);
+    const bool pretending = std::wstring(pretend).find(L"no-video") != std::wstring::npos;
+    if (windowsHasMediaFoundation() && !pretending) {
+        FAIL_CHECK("this Windows has what videos are saved with, and the program says it cannot save one: " << why);
+        return false;
+    }
+    MESSAGE("passed over, since this Windows cannot save videos: " << why);
+    return false;
+}
 
 // What a video file holds, read back through Windows' own decoder.
 struct Played {

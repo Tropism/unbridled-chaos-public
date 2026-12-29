@@ -7,6 +7,13 @@
 #
 # Run through the build script, which builds first:   .\build.ps1 -Package
 #
+# With UC_TESTS=quick in the environment (the machines that build the program on GitHub, which
+# have no graphics card) the trial is a lighter one: scenes are drawn as many at a time as there
+# are processors, a minute each at most, taking each kind of fractal's in turn, for about five
+# minutes. A scene still being drawn at a minute, with no complaint in its log, is no fault
+# there (the Buddhabrot takes longer than that on any processor); a kind whose first two
+# were like that is not tried further.
+#
 #   <Out>\UnbridledChaos-<version>\        the folder as it will be unpacked
 #   <Out>\UnbridledChaos-<version>.zip     the zip
 #
@@ -87,7 +94,30 @@ try {
     }
     # Every scene the program was packed with (each kind of fractal's places, and the scenes its
     # notes show), drawn small, eight at a time, each given three minutes at most.
-    $scenes = Get-ChildItem (Join-Path $unpacked 'shaders\modules') -Recurse -Filter *.json | Where-Object { $_.Directory.Name -in 'places', 'notes' }
+    # (Quick, where there is no graphics card: UC_TESTS=quick with UC_ADAPTER=software, as for the tests.)
+    $quick = $env:UC_TESTS -eq 'quick' -and $env:UC_ADAPTER -eq 'software'
+    $atOnce = if ($quick) { [Math]::Min(8, [Math]::Max(1, [int]$env:NUMBER_OF_PROCESSORS)) } else { 8 }
+    # The kinds that two processor cores cannot draw in a minute without a graphics card (tried:
+    # these five on this PC held to two cores, the sandpiles alone on GitHub's machine). For
+    # these, and only these, the quick way lets "still being drawn" stand in for "drawn".
+    $slowKinds = 'bifurcation', 'buddhabrot', 'frost', 'reaction', 'sandpiles'
+    $longest = if ($quick) { 60 } else { 180 }
+    $scenes = @(Get-ChildItem (Join-Path $unpacked 'shaders\modules') -Recurse -Filter *.json | Where-Object { $_.Directory.Name -in 'places', 'notes' })
+    if ($quick) {
+        # Each kind's first, then each kind's second, and so on: whenever the time is up, every
+        # kind has had as many turns as any other.
+        $turn = @{}
+        $scenes = @($scenes | Sort-Object { $_.Directory.Parent.Name }, { $_.Directory.Name -ne 'places' }, Name | ForEach-Object {
+                $kind = $_.Directory.Parent.Name
+                $turn[$kind] = 1 + [int]$turn[$kind]
+                [pscustomobject]@{ Scene = $_; Turn = $turn[$kind] }
+            } | Sort-Object Turn, { $_.Scene.Directory.Parent.Name } | ForEach-Object Scene)
+    }
+    $drawn = @{}       # kind of fractal -> how many of its scenes were drawn
+    $slow = @{}        # kind of fractal -> how many were still being drawn at a minute, and stopped
+    $tooSlow = 0
+    $notTried = 0
+    $clock = [Diagnostics.Stopwatch]::StartNew()
     $modules = @(Get-ChildItem (Join-Path $unpacked 'shaders\modules') -Directory)
     foreach ($module in $modules) {
         if (-not (Test-Path (Join-Path $module.FullName 'places\*.json'))) { $faults += "$($module.Name): no places were packed" }
@@ -97,8 +127,13 @@ try {
     foreach ($scene in $scenes) { $number++; $waiting.Enqueue([pscustomobject]@{ Scene = $scene; Stem = Join-Path $trial ("scene-{0:D4}" -f $number) }) }
     $going = @()
     while ($waiting.Count -gt 0 -or $going.Count -gt 0) {
-        while ($going.Count -lt 8 -and $waiting.Count -gt 0) {
+        while ($going.Count -lt $atOnce -and $waiting.Count -gt 0) {
             $job = $waiting.Dequeue()
+            # (Quick, and the five minutes are up: only a kind with nothing drawn yet still gets a turn.)
+            $kind = $job.Scene.Directory.Parent.Name
+            if ($quick -and $clock.Elapsed.TotalSeconds -gt 300 -and ($drawn[$kind] -or $slow[$kind])) { $notTried++; continue }
+            # (And a kind that is plainly too slow for this machine is not given a third minute.)
+            if ($quick -and -not $drawn[$kind] -and [int]$slow[$kind] -ge 2) { $notTried++; continue }
             $arguments = @('--render', "`"$($job.Scene.FullName)`"", '--out', "`"$($job.Stem).png`"", '--size', '320x180', '--log', "`"$($job.Stem).log`"")
             $process = Start-Process -FilePath $program -ArgumentList $arguments -PassThru -WindowStyle Hidden
             $null = $process.Handle   # (without this Windows PowerShell forgets the exit code)
@@ -111,15 +146,29 @@ try {
             $what = $run.Job.Scene.FullName.Substring($unpacked.Length + 1)
             if ($run.Process.HasExited) {
                 $fault = & $judge $what $run.Process "$($run.Job.Stem).log" "$($run.Job.Stem).png"
-                if ($fault) { $faults += $fault }
-            } elseif (((Get-Date) - $run.Began).TotalSeconds -gt 180) {
+                if ($fault) { $faults += $fault } else { $drawn[$run.Job.Scene.Directory.Parent.Name] = 1 + [int]$drawn[$run.Job.Scene.Directory.Parent.Name] }
+            } elseif (((Get-Date) - $run.Began).TotalSeconds -gt $longest) {
                 $run.Process.Kill()
-                $faults += "${what}: still not drawn after three minutes"
+                if (-not $quick) {
+                    $faults += "${what}: still not drawn after three minutes"
+                } else {
+                    # Slow is no fault here, but a complaint in its log is.
+                    $said = if (Test-Path "$($run.Job.Stem).log") { @(Get-Content "$($run.Job.Stem).log" | Where-Object { $_ -match '^\[[\s\d.]+\] (warn|ERROR)\b' }) } else { @('no log was written') }
+                    if ($said) { $faults += "${what}: stopped at a minute; " + (($said | Select-Object -First 3) -join ' | ') }
+                    $tooSlow++
+                    $slow[$run.Job.Scene.Directory.Parent.Name] = 1 + [int]$slow[$run.Job.Scene.Directory.Parent.Name]
+                }
             } else {
                 $still += $run
             }
         }
         $going = $still
+    }
+    if ($quick) {
+        foreach ($module in $modules) {
+            if (-not $drawn[$module.Name] -and -not $slow[$module.Name]) { $faults += "$($module.Name): not one of its scenes was tried" }
+            elseif (-not $drawn[$module.Name] -and $module.Name -notin $slowKinds) { $faults += "$($module.Name): not one of its scenes was drawn in a minute, and it is not a kind known to be that slow (it hangs, or it is to be added to the slow kinds in package.ps1)" }
+        }
     }
     # The window itself, behind everything else and for a few seconds, with its notes and places read.
     $shot = Join-Path $trial 'window.png'
@@ -141,7 +190,14 @@ try {
         elseif ([int]$read.Matches[0].Groups[1].Value -ne $pages) { $faults += "the window: read $($read.Matches[0].Groups[1].Value) notes pages where $pages were packed" }
     }
     if ($faults) { throw ("The packed program does not stand alone:`n  " + ($faults -join "`n  ")) }
-    Write-Host "Checked: unpacked into $trial, the program drew all $($scenes.Count) of its scenes ($($modules.Count) kinds of fractal), read its $pages notes pages and opened its window."
+    if ($quick) {
+        $all = [int]($drawn.Values | Measure-Object -Sum).Sum
+        $never = @($modules | Where-Object { -not $drawn[$_.Name] } | ForEach-Object Name)
+        $each = if ($never) { "at least one of each kind of fractal but " + ($never -join ', ') + ", which this machine is too slow for" } else { "at least one of each of its $($modules.Count) kinds of fractal" }
+        Write-Host ("Checked, the quick way (UC_TESTS=quick, UC_ADAPTER=software), in {0:N0} s: unpacked into $trial, the program drew $all of its $($scenes.Count) scenes, $each ($tooSlow were still being drawn at a minute and stopped, $notTried were not tried), read its $pages notes pages and opened its window." -f $clock.Elapsed.TotalSeconds)
+    } else {
+        Write-Host "Checked: unpacked into $trial, the program drew all $($scenes.Count) of its scenes ($($modules.Count) kinds of fractal), read its $pages notes pages and opened its window."
+    }
 } finally {
     foreach ($process in $started) { if (-not $process.HasExited) { try { $process.Kill() } catch {} } }
     if (Test-Path $trial) { Remove-Item -Recurse -Force $trial -ErrorAction SilentlyContinue }

@@ -1,6 +1,7 @@
 // Fractal flames: the bends' sums, the moves, the dice, measuring a flame and making one up, and
 // the picture the graphics card builds up against the same flame played on the processor.
 #include "FieldCheck.h"
+#include "Heavy.h"
 #include "flames/Flame.h"
 
 #include <algorithm>
@@ -541,6 +542,7 @@ TEST_CASE("flames: Surprise me makes flames worth looking at, different each tim
 }
 
 TEST_CASE("flames: the picture the card builds up is the one the processor counts") {
+    if (leftToAGraphicsCard()) return;
     // The card plays a million points at once with its own dice, in floats; here one point is
     // played a few million times by Flame.h, in doubles. No two such runs land in the same places
     // in the same order, but both fill in the same picture: the share of all the landings that

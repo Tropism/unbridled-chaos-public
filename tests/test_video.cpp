@@ -88,6 +88,7 @@ TEST_CASE("video: colours are turned into video's brightness and colour as the s
 }
 
 TEST_CASE("video: a file written a frame at a time plays back as the same pictures") {
+    if (!canSaveVideos()) return;
     const fs::path file = scratch(L"clip.mp4");
     fs::path part = file;
     part += L".part";
@@ -128,6 +129,7 @@ TEST_CASE("video: a file written a frame at a time plays back as the same pictur
 }
 
 TEST_CASE("video: a video given up, or never finished, leaves no file") {
+    if (!canSaveVideos()) return;
     const fs::path file = scratch(L"given-up.mp4");
     fs::path part = file;
     part += L".part";
@@ -175,9 +177,11 @@ TEST_CASE("video: a Windows that cannot save videos is told so in plain words, a
     CHECK_FALSE(fs::exists(file));
     CHECK_FALSE(fs::exists(fs::path(file) += L".part"));
     Environment plain(L"UC_PRETEND", nullptr);
+    // (Not pretending, the answer is this Windows' own, found here another way, and the reason is
+    // given exactly when it is no.)
     std::string why;
-    CHECK(uc::videoAvailable(why));  // (this PC's Windows has it)
-    CHECK(why.empty());
+    CHECK(uc::videoAvailable(why) == windowsHasMediaFoundation());
+    CHECK(windowsHasMediaFoundation() == why.empty());
 }
 
 TEST_CASE("video: sizes that cannot be made are refused, with the reason") {
@@ -207,6 +211,7 @@ TEST_CASE("video: sizes that cannot be made are refused, with the reason") {
 }
 
 TEST_CASE("video: every size the program offers can be written") {
+    if (!canSaveVideos()) return;
     const int sizes[][3] = {{1280, 720, 30}, {1920, 1080, 60}, {2560, 1440, 60}, {3840, 2160, 60}};
     for (const auto& size : sizes) {
         CAPTURE(size[0]);
