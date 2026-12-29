@@ -1,0 +1,20 @@
+{
+  "name": "A flower in a bowl",
+  "module": "density",
+  "view": {
+    "x": -0.0004653172196911193,
+    "y": -0.0007574920692714482,
+    "height": 4.746943593656388
+  },
+  "params": {
+    "map": 0,
+    "colourBy": 0,
+    "cliffordA": 1.5,
+    "cliffordB": -1.8,
+    "cliffordC": 1.6,
+    "cliffordD": 0.9
+  },
+  "colour": {
+    "palette": "Copper"
+  }
+}

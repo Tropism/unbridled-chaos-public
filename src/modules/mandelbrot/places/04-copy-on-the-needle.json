@@ -1,0 +1,19 @@
+{
+  "name": "Copy on the needle",
+  "module": "mandelbrot",
+  "view": {
+    "x": -1.7549,
+    "y": 0.0,
+    "height": 0.05
+  },
+  "params": {
+    "iterations": 0
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

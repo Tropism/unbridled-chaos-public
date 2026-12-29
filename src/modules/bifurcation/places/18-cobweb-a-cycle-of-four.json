@@ -1,0 +1,19 @@
+{
+  "name": "Cobweb: a cycle of four",
+  "module": "bifurcation",
+  "view": {
+    "x": 0.5,
+    "y": 0.5,
+    "height": 1.12
+  },
+  "params": {
+    "map": 0,
+    "show": 1,
+    "logisticAt": 3.5,
+    "skip": 0,
+    "goes": 80
+  },
+  "colour": {
+    "palette": "Lagoon"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "The triangle with one frame turned",
+  "module": "chaosgame",
+  "view": {
+    "x": -0.015554,
+    "y": 0.221867,
+    "height": 2.429635
+  },
+  "params": {
+    "game": 5,
+    "ownCount": 3,
+    "o0a": 9e-09,
+    "o0b": -0.499999981,
+    "o0c": 0.5,
+    "o0d": 2e-09,
+    "o0e": 0.556336457,
+    "o0f": -0.123597114,
+    "o0g": 0.249999991,
+    "o1a": 0.5,
+    "o1b": 0.0,
+    "o1c": 0.0,
+    "o1d": 0.5,
+    "o1e": 0.0,
+    "o1f": 0.5,
+    "o1g": 0.25,
+    "o2a": 0.5,
+    "o2b": 0.0,
+    "o2c": 0.0,
+    "o2d": 0.5,
+    "o2e": -0.433012694,
+    "o2f": -0.25,
+    "o2g": 0.25,
+    "ownLeft": -0.865210881,
+    "ownRight": 0.859052653,
+    "ownBottom": -0.499999553,
+    "ownTop": 0.999452876,
+    "colourBy": 2
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.0
+  }
+}

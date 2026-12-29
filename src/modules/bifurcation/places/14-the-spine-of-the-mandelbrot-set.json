@@ -1,0 +1,15 @@
+{
+  "name": "The spine of the Mandelbrot set",
+  "module": "bifurcation",
+  "view": {
+    "x": -0.875,
+    "y": 0.0,
+    "height": 1.265625
+  },
+  "params": {
+    "map": 3
+  },
+  "colour": {
+    "palette": "Deep blue to amber"
+  }
+}

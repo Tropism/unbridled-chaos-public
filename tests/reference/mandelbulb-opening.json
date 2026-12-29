@@ -1,0 +1,16 @@
+{
+  "module": "mandelbulb",
+  "view": {
+    "x": -62,
+    "y": 24,
+    "height": 3.03625
+  },
+  "params": {
+    "power": 8
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0.35,
+    "stretch": 0.5
+  }
+}

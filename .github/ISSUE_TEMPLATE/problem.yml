@@ -1,0 +1,62 @@
+name: Report a problem
+description: Something went wrong, looked wrong, or would not start.
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying Unbridled Chaos. This is a beta, and a report like yours is how it gets better.
+        Answer what you can; nothing here has to be perfect.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see? A screenshot helps (drag a picture into this box).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What were you doing just before?
+      description: "For example: which kind of fractal you had chosen, what you clicked or pressed."
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: The log file
+      description: |
+        Drag **UnbridledChaos.log** into this box. It sits beside the program; in the program, press F1 and click "Show the log file" to find it.
+        If the trouble happened the time before you last started the program, drag **UnbridledChaos.previous.log** in as well.
+        The log says what kind of graphics your PC has and what the program did. The program writes your own Windows folder as %USERPROFILE% in it, so your user name should not be there. Anyone can read what is posted here, though, so look through it first if you would like to be sure.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      description: It is in the program's title bar, and at the foot of the F1 card.
+      placeholder: Beta-0
+    validations:
+      required: false
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Which Windows?
+      options:
+        - Windows 11
+        - Windows 10
+        - Something else
+        - I do not know
+    validations:
+      required: false
+  - type: dropdown
+    id: how
+    attributes:
+      label: How did you get the program?
+      options:
+        - I downloaded the zip from this page's Releases
+        - I built it myself
+    validations:
+      required: false

@@ -1,0 +1,19 @@
+{
+  "name": "Seahorse depths",
+  "module": "mandelbrot",
+  "view": {
+    "x": -0.7436499,
+    "y": 0.1318259,
+    "height": 6e-05
+  },
+  "params": {
+    "iterations": 0
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "module": "lsystems",
+  "name": "The Sierpinski arrowhead",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 2,
+    "arrowheadGenerations": 8
+  },
+  "colour": {
+    "palette": "Electric"
+  }
+}

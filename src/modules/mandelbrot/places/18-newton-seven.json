@@ -1,0 +1,21 @@
+{
+  "name": "Newton: seven roots",
+  "module": "mandelbrot",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 2.4
+  },
+  "params": {
+    "iterations": 0,
+    "formula": 3,
+    "roots": 7
+  },
+  "colour": {
+    "palette": "Autumn",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

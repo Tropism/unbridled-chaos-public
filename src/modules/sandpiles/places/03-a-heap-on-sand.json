@@ -1,0 +1,17 @@
+{
+  "name": "A heap on sand",
+  "module": "sandpiles",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "pile": 20000,
+    "level": 2,
+    "generation": 30000
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Four, put by hand",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5.0
+  },
+  "params": {
+    "placed": 1,
+    "count": 4,
+    "m0x": -0.9,
+    "m0y": 0.5,
+    "m1x": 0.7,
+    "m1y": 0.9,
+    "m2x": 0.2,
+    "m2y": -0.8,
+    "m3x": 1.4,
+    "m3y": -0.3
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.12
+  }
+}

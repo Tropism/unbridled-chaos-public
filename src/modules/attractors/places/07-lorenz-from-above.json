@@ -1,0 +1,19 @@
+{
+  "name": "The butterfly from above",
+  "module": "attractors",
+  "view": {
+    "x": 0,
+    "y": 89,
+    "height": 80
+  },
+  "params": {
+    "system": 0
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.0,
+    "stretch": 1.0,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

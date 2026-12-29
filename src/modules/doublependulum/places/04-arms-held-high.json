@@ -1,0 +1,18 @@
+{
+  "name": "Arms held high",
+  "module": "doublependulum",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 6.9
+  },
+  "params": {
+    "watch": 50,
+    "together": 1,
+    "heldA": 2.617994,
+    "heldB": -2.094395
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

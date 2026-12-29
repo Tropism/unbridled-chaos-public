@@ -1,0 +1,30 @@
+{
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5.0
+  },
+  "params": {
+    "placed": 1,
+    "count": 6,
+    "m0x": -0.5,
+    "m0y": 0,
+    "m0push": 1,
+    "m1x": 0.5,
+    "m1y": 0,
+    "m1push": 1,
+    "m2x": 0,
+    "m2y": 1.0,
+    "m3x": 0,
+    "m3y": -1.0,
+    "m4x": -1.4,
+    "m4y": 0,
+    "m5x": 1.4,
+    "m5y": 0
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0.1
+  }
+}

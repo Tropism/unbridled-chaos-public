@@ -1,0 +1,20 @@
+{
+  "name": "Standing waves",
+  "module": "density",
+  "view": {
+    "x": -0.00044393495768191293,
+    "y": -0.0008991655500385498,
+    "height": 5.053762771150235
+  },
+  "params": {
+    "map": 3,
+    "colourBy": 1,
+    "dreamA": -2.8276,
+    "dreamB": 1.2813,
+    "dreamC": 1.9655,
+    "dreamD": 0.597
+  },
+  "colour": {
+    "palette": "Electric"
+  }
+}

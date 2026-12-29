@@ -1,0 +1,19 @@
+{
+  "module": "mandelbulb",
+  "view": {
+    "x": -100,
+    "y": 12,
+    "height": 0.118297
+  },
+  "params": {
+    "power": 8,
+    "tx": -0.181560425,
+    "ty": -1.02968034,
+    "tz": 0.222241663
+  },
+  "colour": {
+    "palette": "Copper",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

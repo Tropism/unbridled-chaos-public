@@ -1,0 +1,22 @@
+{
+  "name": "Elephants in relief",
+  "module": "mandelbrot",
+  "view": {
+    "x": 0.285,
+    "y": 0.0115,
+    "height": 0.015
+  },
+  "params": {
+    "iterations": 0
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0,
+    "relief": 0.6,
+    "light": 135,
+    "lightHeight": 30
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "A star of stars",
+  "module": "chaosgame",
+  "view": {
+    "x": 7.2e-05,
+    "y": 0.094928,
+    "height": 2.258036
+  },
+  "params": {
+    "game": 0,
+    "corners": 5,
+    "jump": 0.5,
+    "rule": 4,
+    "extras": 0,
+    "twist": 0,
+    "colourBy": 0
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

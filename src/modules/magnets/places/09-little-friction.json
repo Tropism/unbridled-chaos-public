@@ -1,0 +1,16 @@
+{
+  "name": "Little friction",
+  "module": "magnets",
+  "view": {
+    "x": 0.9,
+    "y": 0.25,
+    "height": 0.5
+  },
+  "params": {
+    "friction": 0.05
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0.1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Julia: Seahorse Valley",
+  "module": "mandelbrot",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 2.4
+  },
+  "params": {
+    "iterations": 0,
+    "julia": 1,
+    "cx": -0.7453,
+    "cy": 0.1127,
+    "mapX": -0.7453,
+    "mapY": 0.1127,
+    "mapHeight": 0.3
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

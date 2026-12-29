@@ -1,0 +1,16 @@
+{
+  "module": "lsystems",
+  "name": "The Gosper curve",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 6,
+    "gosperGenerations": 5
+  },
+  "colour": {
+    "palette": "Lagoon"
+  }
+}

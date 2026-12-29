@@ -1,0 +1,21 @@
+{
+  "name": "A gun to meddle with",
+  "module": "universes",
+  "view": {
+    "x": -150,
+    "y": 80,
+    "height": 110
+  },
+  "params": {
+    "family": 0,
+    "rule": 0,
+    "start": 3,
+    "generation": 90,
+    "speed": 10,
+    "draw": 1,
+    "brush": 1
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

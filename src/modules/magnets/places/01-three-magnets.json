@@ -1,0 +1,14 @@
+{
+  "name": "Three magnets",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5
+  },
+  "params": {},
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.12
+  }
+}

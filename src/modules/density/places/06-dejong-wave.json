@@ -1,0 +1,20 @@
+{
+  "name": "The breaking wave",
+  "module": "density",
+  "view": {
+    "x": -0.1506969510216355,
+    "y": -0.9062243085144392,
+    "height": 2.842467724598232
+  },
+  "params": {
+    "map": 1,
+    "colourBy": 0,
+    "dejongA": 2.01,
+    "dejongB": -2.53,
+    "dejongC": 1.61,
+    "dejongD": -0.33
+  },
+  "colour": {
+    "palette": "Deep blue to amber"
+  }
+}

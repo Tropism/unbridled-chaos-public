@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "AABAB: a long reach",
+  "view": {
+    "x": 3.3,
+    "y": 3.85,
+    "height": 0.25
+  },
+  "params": {
+    "sequence": 3
+  },
+  "colour": {
+    "palette": "Ink",
+    "offset": 0.5
+  }
+}

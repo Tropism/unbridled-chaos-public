@@ -1,0 +1,20 @@
+{
+  "name": "A ring folded over",
+  "module": "density",
+  "view": {
+    "x": 0.0004000257890826031,
+    "y": 0.2173147153983639,
+    "height": 6.147303215945847
+  },
+  "params": {
+    "map": 2,
+    "colourBy": 0,
+    "svenssonA": 2.73,
+    "svenssonB": -0.812,
+    "svenssonC": -1.677,
+    "svenssonD": -1.639
+  },
+  "colour": {
+    "palette": "Lagoon"
+  }
+}

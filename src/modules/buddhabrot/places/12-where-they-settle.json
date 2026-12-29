@@ -1,0 +1,20 @@
+{
+  "module": "buddhabrot",
+  "name": "Where the runs that stay settle",
+  "view": {
+    "x": 0.0,
+    "y": 0.25,
+    "height": 1.6
+  },
+  "params": {
+    "runs": 1,
+    "longest": 300,
+    "shortest": 1,
+    "brightness": 0.15,
+    "colourBy": 0,
+    "upright": 1
+  },
+  "colour": {
+    "palette": "Autumn"
+  }
+}

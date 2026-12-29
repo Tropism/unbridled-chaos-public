@@ -1,0 +1,20 @@
+{
+  "name": "A ridge and the sky",
+  "module": "mandelbulb",
+  "view": {
+    "x": -50,
+    "y": 20,
+    "height": 0.082172
+  },
+  "params": {
+    "power": 8,
+    "tx": 0.656198222,
+    "ty": -0.238836621,
+    "tz": 0.585952974
+  },
+  "colour": {
+    "palette": "Autumn",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

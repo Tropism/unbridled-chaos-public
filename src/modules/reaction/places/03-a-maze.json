@@ -1,0 +1,16 @@
+{
+  "name": "A maze",
+  "module": "reaction",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 360
+  },
+  "params": {
+    "pattern": 2,
+    "generation": 9000
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

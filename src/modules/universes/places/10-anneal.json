@@ -1,0 +1,19 @@
+{
+  "name": "Anneal",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "family": 0,
+    "rule": 6,
+    "density": 0.5,
+    "generation": 200,
+    "glow": 0
+  },
+  "colour": {
+    "palette": "Copper"
+  }
+}

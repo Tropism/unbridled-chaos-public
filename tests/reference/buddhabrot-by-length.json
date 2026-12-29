@@ -1,0 +1,19 @@
+{
+  "module": "buddhabrot",
+  "view": {
+    "x": 0.0,
+    "y": 0.35,
+    "height": 3.7
+  },
+  "params": {
+    "runs": 0,
+    "longest": 1000,
+    "shortest": 1,
+    "brightness": 1.0,
+    "colourBy": 1,
+    "upright": 1
+  },
+  "colour": {
+    "palette": "Deep blue to amber"
+  }
+}

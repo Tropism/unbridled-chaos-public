@@ -1,0 +1,19 @@
+{
+  "name": "Not very sticky",
+  "module": "frost",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "start": 0,
+    "stick": 3,
+    "generation": 90000,
+    "speed": 3000
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.0
+  }
+}

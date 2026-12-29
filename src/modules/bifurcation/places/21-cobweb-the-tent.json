@@ -1,0 +1,18 @@
+{
+  "name": "Cobweb: the tent",
+  "module": "bifurcation",
+  "view": {
+    "x": 0.5,
+    "y": 0.5,
+    "height": 1.12
+  },
+  "params": {
+    "map": 2,
+    "show": 1,
+    "tentAt": 1.8,
+    "goes": 100
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

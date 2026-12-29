@@ -1,0 +1,14 @@
+{
+  "module": "doublependulum",
+  "view": {
+    "x": 1.8,
+    "y": 0.7,
+    "height": 1.8
+  },
+  "params": {
+    "watch": 30
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Barnsley's fern",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.237081,
+    "y": 5.035828,
+    "height": 12.405944
+  },
+  "params": {
+    "game": 1,
+    "fernCurl": 0.04,
+    "colourBy": 0
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Svensson's lantern",
+  "module": "density",
+  "view": {
+    "x": -0.0005006744797877438,
+    "y": 0.2808283114286503,
+    "height": 5.797793015177355
+  },
+  "params": {
+    "map": 2,
+    "colourBy": 0,
+    "svenssonA": 1.5,
+    "svenssonB": -1.8,
+    "svenssonC": 1.6,
+    "svenssonD": 0.9
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

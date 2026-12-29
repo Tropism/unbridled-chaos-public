@@ -1,0 +1,23 @@
+{
+  "name": "One out on its own",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5.0
+  },
+  "params": {
+    "placed": 1,
+    "count": 3,
+    "m0x": -0.6,
+    "m0y": 0.3,
+    "m1x": -0.2,
+    "m1y": -0.5,
+    "m2x": 1.7,
+    "m2y": 0.4
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.1
+  }
+}

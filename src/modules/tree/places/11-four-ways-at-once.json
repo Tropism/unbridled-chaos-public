@@ -1,0 +1,25 @@
+{
+  "name": "Four ways at once",
+  "module": "tree",
+  "view": {
+    "x": 0.0,
+    "y": 0.854,
+    "height": 1.982
+  },
+  "params": {
+    "count": 4,
+    "generations4": 8,
+    "b0x": -0.33234,
+    "b0y": 1.33234,
+    "b1x": 0.33234,
+    "b1y": 1.33234,
+    "b2x": -0.33234,
+    "b2y": 0.66766,
+    "b3x": 0.33234,
+    "b3y": 0.66766
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0.2
+  }
+}

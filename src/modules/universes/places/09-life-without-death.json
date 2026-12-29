@@ -1,0 +1,20 @@
+{
+  "name": "Life without Death",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "family": 0,
+    "rule": 5,
+    "start": 1,
+    "density": 0.2,
+    "generation": 500,
+    "speed": 30
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

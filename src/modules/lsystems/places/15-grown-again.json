@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "The same rules, grown again",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 13,
+    "chanceGenerations": 7,
+    "seed": 11
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

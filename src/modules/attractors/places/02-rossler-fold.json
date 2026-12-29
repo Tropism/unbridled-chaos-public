@@ -1,0 +1,19 @@
+{
+  "name": "R\u00f6ssler's fold",
+  "module": "attractors",
+  "view": {
+    "x": -55,
+    "y": 28,
+    "height": 42
+  },
+  "params": {
+    "system": 1
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.0,
+    "stretch": 1.0,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

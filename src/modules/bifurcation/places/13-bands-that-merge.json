@@ -1,0 +1,15 @@
+{
+  "name": "Bands that merge",
+  "module": "bifurcation",
+  "view": {
+    "x": 1.225,
+    "y": 0.26041666666666663,
+    "height": 0.253125
+  },
+  "params": {
+    "map": 2
+  },
+  "colour": {
+    "palette": "Lagoon"
+  }
+}

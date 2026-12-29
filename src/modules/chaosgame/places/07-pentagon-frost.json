@@ -1,0 +1,21 @@
+{
+  "name": "Pentagon frost",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.000837,
+    "y": -0.01887,
+    "height": 1.970797
+  },
+  "params": {
+    "game": 0,
+    "corners": 5,
+    "jump": 0.5,
+    "rule": 1,
+    "extras": 0,
+    "twist": 0,
+    "colourBy": 0
+  },
+  "colour": {
+    "palette": "Electric"
+  }
+}

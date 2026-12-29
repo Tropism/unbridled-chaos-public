@@ -1,0 +1,20 @@
+{
+  "name": "Before chaos: one plain loop",
+  "module": "attractors",
+  "view": {
+    "x": -40,
+    "y": 55,
+    "height": 24
+  },
+  "params": {
+    "system": 1,
+    "rosslerC": 2.5
+  },
+  "colour": {
+    "palette": "Moss and gold",
+    "offset": 0.0,
+    "stretch": 1.0,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

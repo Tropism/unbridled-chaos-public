@@ -1,0 +1,19 @@
+{
+  "name": "The last bulbs",
+  "module": "mandelbrot",
+  "view": {
+    "x": -1.408,
+    "y": 0.0,
+    "height": 0.02
+  },
+  "params": {
+    "iterations": 0
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

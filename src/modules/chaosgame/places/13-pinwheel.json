@@ -1,0 +1,22 @@
+{
+  "name": "Pinwheel",
+  "module": "chaosgame",
+  "view": {
+    "x": -0.081111,
+    "y": 0.090003,
+    "height": 2.542471
+  },
+  "params": {
+    "game": 0,
+    "corners": 3,
+    "jump": 0.45,
+    "rule": 0,
+    "extras": 0,
+    "twist": 25,
+    "colourBy": 2
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.2
+  }
+}

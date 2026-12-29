@@ -1,0 +1,14 @@
+{
+  "name": "Above the top magnet",
+  "module": "magnets",
+  "view": {
+    "x": 0.2,
+    "y": 1.75,
+    "height": 1.0
+  },
+  "params": {},
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.12
+  }
+}

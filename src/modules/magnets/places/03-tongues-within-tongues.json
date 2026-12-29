@@ -1,0 +1,14 @@
+{
+  "name": "Tongues within tongues",
+  "module": "magnets",
+  "view": {
+    "x": 1.9,
+    "y": 1.2,
+    "height": 0.6
+  },
+  "params": {},
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.2
+  }
+}

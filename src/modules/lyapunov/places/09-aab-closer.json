@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "AAB: bars and hooks",
+  "view": {
+    "x": 3.55,
+    "y": 3.75,
+    "height": 0.4
+  },
+  "params": {
+    "sequence": 1
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.55
+  }
+}

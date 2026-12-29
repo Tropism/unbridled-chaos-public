@@ -1,0 +1,16 @@
+{
+  "name": "Weak magnets",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5
+  },
+  "params": {
+    "pull": 0.25
+  },
+  "colour": {
+    "palette": "Copper",
+    "offset": 0.2
+  }
+}

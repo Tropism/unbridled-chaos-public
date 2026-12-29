@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "The C curve at 60 degrees",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 4,
+    "levyGenerations": 14,
+    "levyAngle": 60
+  },
+  "colour": {
+    "palette": "Electric"
+  }
+}

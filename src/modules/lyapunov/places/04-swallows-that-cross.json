@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "Swallows that cross",
+  "view": {
+    "x": 2.99,
+    "y": 3.805,
+    "height": 0.04
+  },
+  "params": {
+    "sequence": 0
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.55
+  }
+}

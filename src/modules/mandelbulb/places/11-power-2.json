@@ -1,0 +1,17 @@
+{
+  "name": "Power 2: the plain rule",
+  "module": "mandelbulb",
+  "view": {
+    "x": -40,
+    "y": 15,
+    "height": 5.5
+  },
+  "params": {
+    "power": 2
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0.2,
+    "stretch": 0.6
+  }
+}

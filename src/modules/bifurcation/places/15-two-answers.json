@@ -1,0 +1,15 @@
+{
+  "name": "Two answers",
+  "module": "bifurcation",
+  "view": {
+    "x": 1.7000000000000002,
+    "y": 0.0,
+    "height": 1.0125
+  },
+  "params": {
+    "map": 4
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

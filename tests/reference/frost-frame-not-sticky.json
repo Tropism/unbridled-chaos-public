@@ -1,0 +1,20 @@
+{
+  "module": "frost",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 144
+  },
+  "params": {
+    "size": 0,
+    "start": 2,
+    "stick": 5,
+    "mist": 20,
+    "seed": 77,
+    "generation": 2500,
+    "running": 0
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

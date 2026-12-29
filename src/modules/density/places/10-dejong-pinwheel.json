@@ -1,0 +1,20 @@
+{
+  "name": "Pinwheel",
+  "module": "density",
+  "view": {
+    "x": 0.00011175387144679583,
+    "y": -1.599777837113514e-05,
+    "height": 4.999897147661401
+  },
+  "params": {
+    "map": 1,
+    "colourBy": 0,
+    "dejongA": -1.992,
+    "dejongB": -2.297,
+    "dejongC": -2.646,
+    "dejongD": 1.609
+  },
+  "colour": {
+    "palette": "Autumn"
+  }
+}

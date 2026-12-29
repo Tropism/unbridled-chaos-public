@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "The snowflake at 85 degrees",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 0,
+    "snowflakeGenerations": 5,
+    "snowflakeAngle": 85
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

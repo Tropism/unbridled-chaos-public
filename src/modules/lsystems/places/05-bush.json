@@ -1,0 +1,16 @@
+{
+  "module": "lsystems",
+  "name": "A bush",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 8,
+    "bushGenerations": 5
+  },
+  "colour": {
+    "palette": "Autumn"
+  }
+}

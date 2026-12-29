@@ -1,0 +1,20 @@
+{
+  "name": "Power 9, from above",
+  "module": "mandelbulb",
+  "view": {
+    "x": 0,
+    "y": 88,
+    "height": 0.640904
+  },
+  "params": {
+    "power": 9,
+    "tx": 0.0263647155,
+    "ty": 0,
+    "tz": 0.754986671
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

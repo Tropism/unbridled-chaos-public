@@ -1,0 +1,17 @@
+{
+  "name": "A line along the bottom",
+  "module": "frost",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "start": 1,
+    "generation": 7000
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.0
+  }
+}

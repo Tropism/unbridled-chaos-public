@@ -1,0 +1,17 @@
+{
+  "name": "Power 12",
+  "module": "mandelbulb",
+  "view": {
+    "x": -62,
+    "y": 24,
+    "height": 2.92886
+  },
+  "params": {
+    "power": 12
+  },
+  "colour": {
+    "palette": "Copper",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

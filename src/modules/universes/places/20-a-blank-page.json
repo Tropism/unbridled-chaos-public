@@ -1,0 +1,22 @@
+{
+  "name": "A blank page",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 72
+  },
+  "params": {
+    "family": 0,
+    "rule": 0,
+    "start": 4,
+    "generation": 0,
+    "running": 0,
+    "glow": 30,
+    "draw": 1,
+    "brush": 1
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Never the corner opposite",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 1.767767
+  },
+  "params": {
+    "game": 0,
+    "corners": 4,
+    "jump": 0.5,
+    "rule": 3,
+    "extras": 0,
+    "twist": 0,
+    "colourBy": 0
+  },
+  "colour": {
+    "palette": "Lagoon"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Spiral galaxies",
+  "module": "mandelbrot",
+  "view": {
+    "x": -0.743644786,
+    "y": 0.1318252536,
+    "height": 1e-08
+  },
+  "params": {
+    "iterations": 0
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

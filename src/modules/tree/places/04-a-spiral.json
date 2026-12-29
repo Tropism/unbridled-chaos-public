@@ -1,0 +1,20 @@
+{
+  "name": "A spiral",
+  "module": "tree",
+  "view": {
+    "x": -1.459,
+    "y": 1.162,
+    "height": 2.696
+  },
+  "params": {
+    "count": 1,
+    "generations1": 60,
+    "b0x": -0.422524,
+    "b0y": 1.794653,
+    "thickness": 2.5
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0.3
+  }
+}

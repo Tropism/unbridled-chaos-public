@@ -1,0 +1,16 @@
+{
+  "name": "One twin's forks",
+  "module": "bifurcation",
+  "view": {
+    "x": 2.9167775,
+    "y": 0.2578125,
+    "height": 0.4687678125000001
+  },
+  "params": {
+    "map": 4,
+    "widen": 1.2821
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

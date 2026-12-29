@@ -1,0 +1,16 @@
+{
+  "module": "lsystems",
+  "name": "A fir",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 10,
+    "shrubGenerations": 5
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

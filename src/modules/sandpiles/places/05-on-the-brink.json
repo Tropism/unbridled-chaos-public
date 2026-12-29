@@ -1,0 +1,20 @@
+{
+  "name": "On the brink",
+  "module": "sandpiles",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 144
+  },
+  "params": {
+    "start": 1,
+    "level": 3,
+    "generation": 0,
+    "helping": 1,
+    "speed": 200,
+    "size": 0
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

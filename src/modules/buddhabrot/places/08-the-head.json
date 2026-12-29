@@ -1,0 +1,20 @@
+{
+  "module": "buddhabrot",
+  "name": "The head, by how long the runs are",
+  "view": {
+    "x": 0.0,
+    "y": 1.05,
+    "height": 0.7
+  },
+  "params": {
+    "runs": 0,
+    "longest": 3000,
+    "shortest": 50,
+    "brightness": 1.0,
+    "colourBy": 1,
+    "upright": 1
+  },
+  "colour": {
+    "palette": "Deep blue to amber"
+  }
+}

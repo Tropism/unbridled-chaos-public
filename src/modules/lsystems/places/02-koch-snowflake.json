@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "The Koch snowflake",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 0,
+    "snowflakeGenerations": 5,
+    "thickness": 2.5
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

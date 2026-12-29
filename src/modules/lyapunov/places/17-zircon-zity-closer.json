@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "Zircon Zity: closer",
+  "view": {
+    "x": 3.72,
+    "y": 3.21,
+    "height": 0.04
+  },
+  "params": {
+    "sequence": 6
+  },
+  "colour": {
+    "palette": "Copper",
+    "offset": 0.6
+  }
+}

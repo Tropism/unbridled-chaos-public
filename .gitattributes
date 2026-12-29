@@ -1,0 +1,4 @@
+* text=auto
+# cmd.exe misreads a batch file with Unix line ends (its labels go missing), so these keep
+# Windows' own whatever they are checked out or downloaded with.
+*.cmd text eol=crlf

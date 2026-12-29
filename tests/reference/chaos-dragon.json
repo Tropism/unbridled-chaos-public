@@ -1,0 +1,16 @@
+{
+ "module": "chaosgame",
+ "view": {
+  "x": 0.416642,
+  "y": 0.166681,
+  "height": 1.277909
+ },
+ "params": {
+  "game": 2,
+  "dragonAngle": 45,
+  "colourBy": 2
+ },
+ "colour": {
+  "palette": "Spectrum"
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Multibrot: a bulb of the cube",
+  "module": "mandelbrot",
+  "view": {
+    "x": 0,
+    "y": 0.95,
+    "height": 0.6
+  },
+  "params": {
+    "iterations": 0,
+    "formula": 1,
+    "power": 3
+  },
+  "colour": {
+    "palette": "Moss and gold",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

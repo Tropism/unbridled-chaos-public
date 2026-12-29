@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "Layers that cross",
+  "view": {
+    "x": 3.5,
+    "y": 3.6,
+    "height": 0.5
+  },
+  "params": {
+    "sequence": 5
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0.6425
+  }
+}

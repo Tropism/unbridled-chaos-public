@@ -1,0 +1,17 @@
+{
+  "name": "Koch's curve, to bend",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.5,
+    "y": 0.144,
+    "height": 0.86
+  },
+  "params": {
+    "game": 6,
+    "colourBy": 2
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.35
+  }
+}

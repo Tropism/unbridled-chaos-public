@@ -1,0 +1,43 @@
+{
+  "name": "A triangle to pull about",
+  "module": "chaosgame",
+  "view": {
+    "x": -0.003079,
+    "y": 0.249727,
+    "height": 2.342895
+  },
+  "params": {
+    "game": 5,
+    "ownCount": 3,
+    "o0a": 0.5,
+    "o0b": 0.0,
+    "o0c": 0.0,
+    "o0d": 0.5,
+    "o0e": 0.433012694,
+    "o0f": -0.25,
+    "o0g": 1.0,
+    "o1a": 0.5,
+    "o1b": 0.0,
+    "o1c": 0.0,
+    "o1d": 0.5,
+    "o1e": 0.0,
+    "o1f": 0.5,
+    "o1g": 1.0,
+    "o2a": 0.5,
+    "o2b": 0.0,
+    "o2c": 0.0,
+    "o2d": 0.5,
+    "o2e": -0.433012694,
+    "o2f": -0.25,
+    "o2g": 1.0,
+    "ownLeft": -0.865210881,
+    "ownRight": 0.859052653,
+    "ownBottom": -0.499999553,
+    "ownTop": 0.999452876,
+    "colourBy": 2
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0.0
+  }
+}

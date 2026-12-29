@@ -1,0 +1,23 @@
+{
+  "name": "A snowflake of twigs",
+  "module": "tree",
+  "view": {
+    "x": 0.0,
+    "y": 0.833,
+    "height": 1.931
+  },
+  "params": {
+    "count": 3,
+    "generations3": 10,
+    "b0x": -0.433013,
+    "b0y": 1.25,
+    "b1x": 0.433013,
+    "b1y": 1.25,
+    "b2x": -0.0,
+    "b2y": 0.5
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.5
+  }
+}

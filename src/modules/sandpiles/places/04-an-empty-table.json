@@ -1,0 +1,17 @@
+{
+  "name": "An empty table",
+  "module": "sandpiles",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "start": 1,
+    "generation": 0,
+    "helping": 5000
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

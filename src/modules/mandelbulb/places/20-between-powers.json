@@ -1,0 +1,17 @@
+{
+  "name": "Between two powers: 2.5",
+  "module": "mandelbulb",
+  "view": {
+    "x": 180,
+    "y": 20,
+    "height": 4.2
+  },
+  "params": {
+    "power": 2.5
+  },
+  "colour": {
+    "palette": "Moss and gold",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

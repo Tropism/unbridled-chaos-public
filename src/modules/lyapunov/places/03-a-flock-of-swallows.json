@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "A flock of swallows",
+  "view": {
+    "x": 2.9,
+    "y": 3.85,
+    "height": 0.4
+  },
+  "params": {
+    "sequence": 0
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0.6425
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Leaning over",
+  "module": "tree",
+  "view": {
+    "x": -0.41,
+    "y": 1.883,
+    "height": 4.368
+  },
+  "params": {
+    "count": 2,
+    "generations2": 14,
+    "b0x": -0.193538,
+    "b0y": 1.776237,
+    "b1x": 0.459133,
+    "b1y": 1.244125,
+    "alike": 0
+  },
+  "colour": {
+    "palette": "Autumn",
+    "offset": 0.0
+  }
+}

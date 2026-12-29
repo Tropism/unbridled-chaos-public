@@ -1,0 +1,20 @@
+{
+  "name": "The Burning Ship",
+  "module": "mandelbrot",
+  "view": {
+    "x": -1.755,
+    "y": 0.045,
+    "height": 0.11
+  },
+  "params": {
+    "iterations": 0,
+    "formula": 2
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

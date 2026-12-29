@@ -1,0 +1,5 @@
+{
+  "module": "mandelbrot",
+  "view": { "x": -0.75, "y": 0, "height": 2.7 },
+  "params": { "iterations": 0 }
+}

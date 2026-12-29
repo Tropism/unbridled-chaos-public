@@ -1,0 +1,17 @@
+{
+  "name": "A frame all round",
+  "module": "frost",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "start": 2,
+    "generation": 3500
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.0
+  }
+}

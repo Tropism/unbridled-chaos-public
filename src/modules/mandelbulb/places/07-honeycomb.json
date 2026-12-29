@@ -1,0 +1,20 @@
+{
+  "name": "Honeycomb",
+  "module": "mandelbulb",
+  "view": {
+    "x": 80,
+    "y": -30,
+    "height": 0.321929
+  },
+  "params": {
+    "power": 8,
+    "tx": 0.110789662,
+    "ty": 0.628319398,
+    "tz": -0.368356537
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0.35,
+    "stretch": 0.5
+  }
+}

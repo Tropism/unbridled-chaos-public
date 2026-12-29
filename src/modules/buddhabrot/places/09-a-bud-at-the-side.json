@@ -1,0 +1,20 @@
+{
+  "module": "buddhabrot",
+  "name": "A bud at the side",
+  "view": {
+    "x": 0.55,
+    "y": 1.0,
+    "height": 0.6
+  },
+  "params": {
+    "runs": 0,
+    "longest": 2000,
+    "shortest": 30,
+    "brightness": 1.0,
+    "colourBy": 0,
+    "upright": 1
+  },
+  "colour": {
+    "palette": "Lagoon"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Eight magnets",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5.0
+  },
+  "params": {
+    "placed": 1,
+    "count": 8,
+    "m0x": -1.5,
+    "m0y": 1.0,
+    "m1x": -0.5,
+    "m1y": 1.2,
+    "m2x": 0.6,
+    "m2y": 1.1,
+    "m3x": 1.6,
+    "m3y": 0.8,
+    "m4x": -1.4,
+    "m4y": -0.9,
+    "m5x": -0.4,
+    "m5y": -1.1,
+    "m6x": 0.5,
+    "m6y": -1.3,
+    "m7x": 1.5,
+    "m7y": -1.0
+  },
+  "colour": {
+    "palette": "Spectrum",
+    "offset": 0.0
+  }
+}

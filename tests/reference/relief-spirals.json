@@ -1,0 +1,6 @@
+{
+  "module": "mandelbrot",
+  "view": { "x": 0.2765, "y": 0.4835, "height": 0.012 },
+  "params": { "iterations": 0 },
+  "colour": { "palette": "Moss and gold", "relief": 0.8, "light": 200, "lightHeight": 25 }
+}

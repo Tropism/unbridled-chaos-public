@@ -1,0 +1,21 @@
+{
+  "name": "The H tree",
+  "module": "tree",
+  "view": {
+    "x": 0.0,
+    "y": 0.992,
+    "height": 2.302
+  },
+  "params": {
+    "count": 2,
+    "generations2": 13,
+    "b0x": -0.707107,
+    "b0y": 1.0,
+    "b1x": 0.707107,
+    "b1y": 1.0
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.5
+  }
+}

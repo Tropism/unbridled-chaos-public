@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "The dragon at 100 degrees: a cloud",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 3,
+    "dragonGenerations": 14,
+    "dragonAngle": 100
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

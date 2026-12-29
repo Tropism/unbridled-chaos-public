@@ -1,0 +1,15 @@
+{
+  "module": "lsystems",
+  "view": {
+    "x": 0.1,
+    "y": -0.5,
+    "height": 0.6
+  },
+  "params": {
+    "system": 8,
+    "bushGenerations": 4
+  },
+  "colour": {
+    "palette": "Autumn"
+  }
+}

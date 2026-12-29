@@ -1,0 +1,16 @@
+{
+  "name": "A heap",
+  "module": "sandpiles",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 200
+  },
+  "params": {
+    "pile": 50000,
+    "generation": 11000
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "A small piece of the coast",
+  "module": "forgeries",
+  "view": {
+    "x": 1.0330425978498088,
+    "y": -0.42,
+    "height": 1e-09
+  },
+  "params": {
+    "kind": 1,
+    "shown": 1
+  },
+  "colour": {
+    "palette": "Atlas"
+  }
+}

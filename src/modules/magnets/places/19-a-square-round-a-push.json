@@ -1,0 +1,28 @@
+{
+  "name": "A square round one that pushes",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 6
+  },
+  "params": {
+    "placed": 1,
+    "count": 5,
+    "m0x": -1,
+    "m0y": -1,
+    "m1x": 1,
+    "m1y": -1,
+    "m2x": 1,
+    "m2y": 1,
+    "m3x": -1,
+    "m3y": 1,
+    "m4x": 0,
+    "m4y": 0,
+    "m4push": 1
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.1
+  }
+}

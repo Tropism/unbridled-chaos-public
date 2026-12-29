@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "The grass at 12 degrees: an ear of wheat",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 7,
+    "plantGenerations": 7,
+    "plantAngle": 12
+  },
+  "colour": {
+    "palette": "Autumn"
+  }
+}

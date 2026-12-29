@@ -1,0 +1,16 @@
+{
+  "name": "Flickering",
+  "module": "reaction",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 360
+  },
+  "params": {
+    "pattern": 7,
+    "generation": 4000
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

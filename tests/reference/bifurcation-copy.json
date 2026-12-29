@@ -1,0 +1,15 @@
+{
+  "module": "bifurcation",
+  "view": {
+    "x": 21.519537,
+    "y": 0.390625,
+    "height": 0.09765697500000044
+  },
+  "params": {
+    "map": 0,
+    "widen": 5.6004
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

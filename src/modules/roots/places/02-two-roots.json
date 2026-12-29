@@ -1,0 +1,20 @@
+{
+  "name": "Two roots",
+  "module": "roots",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 3.2
+  },
+  "params": {
+    "count": 2,
+    "r0x": -0.8,
+    "r0y": -0.3,
+    "r1x": 0.9,
+    "r1y": 0.4
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Treacle",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5
+  },
+  "params": {
+    "friction": 0.7
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.12
+  }
+}

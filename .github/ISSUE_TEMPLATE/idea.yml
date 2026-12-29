@@ -1,0 +1,12 @@
+name: An idea or a question
+description: Something you would like the program to do, or something you could not work out.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is on your mind?
+      description: Say it however you like. If it is about one kind of fractal, say which.
+    validations:
+      required: true

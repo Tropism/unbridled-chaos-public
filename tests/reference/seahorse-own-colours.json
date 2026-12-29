@@ -1,0 +1,26 @@
+{
+  "module": "mandelbrot",
+  "view": {
+    "x": -0.7453,
+    "y": 0.1127,
+    "height": 0.0065
+  },
+  "params": {
+    "iterations": 0
+  },
+  "colour": {
+    "palette": "Peacock",
+    "offset": 0,
+    "stretch": 1.5,
+    "smoothness": 1,
+    "cycle": 0,
+    "stops": [
+      "0 #06121f",
+      "0.18 #0b5d6b",
+      "0.38 #2fd0a8",
+      "0.55 #f4f1c9",
+      "0.72 #e2a13a",
+      "0.88 #5a1b4a"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Newton: five roots",
+  "module": "mandelbrot",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 3
+  },
+  "params": {
+    "iterations": 0,
+    "formula": 3,
+    "roots": 5
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

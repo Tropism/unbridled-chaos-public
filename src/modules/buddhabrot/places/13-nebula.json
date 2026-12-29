@@ -1,0 +1,22 @@
+{
+  "module": "buddhabrot",
+  "name": "A nebula",
+  "view": {
+    "x": 0.0,
+    "y": 0.35,
+    "height": 3.7
+  },
+  "params": {
+    "runs": 0,
+    "longest": 3000,
+    "shortest": 8,
+    "brightness": 1.0,
+    "colourBy": 1,
+    "upright": 1
+  },
+  "colour": {
+    "palette": "Spectrum",
+    "offset": 0.55,
+    "stretch": 1.6
+  }
+}

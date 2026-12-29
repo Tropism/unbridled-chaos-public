@@ -1,0 +1,16 @@
+{
+  "name": "A copy of the copy",
+  "module": "bifurcation",
+  "view": {
+    "x": 190.688136276,
+    "y": 0.390625,
+    "height": 0.017812512000005457
+  },
+  "params": {
+    "map": 0,
+    "widen": 49.4792
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

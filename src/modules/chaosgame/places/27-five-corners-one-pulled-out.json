@@ -1,0 +1,34 @@
+{
+  "name": "Five corners, one pulled out",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.0,
+    "y": 0.6955,
+    "height": 3.6108
+  },
+  "params": {
+    "game": 0,
+    "corners": 5,
+    "jump": 0.618,
+    "rule": 0,
+    "extras": 0,
+    "twist": 0,
+    "colourBy": 1,
+    "placed": 1,
+    "placedCount": 5,
+    "k0x": -0.5878,
+    "k0y": -0.809,
+    "k1x": 0.5878,
+    "k1y": -0.809,
+    "k2x": 0.9511,
+    "k2y": 0.309,
+    "k3x": 0.0,
+    "k3y": 2.2,
+    "k4x": -0.9511,
+    "k4y": 0.309
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0.25
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "One among thousands",
+  "view": {
+    "x": 3.85324,
+    "y": 3.85254,
+    "height": 0.0006
+  },
+  "params": {
+    "sequence": 0
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0.6425
+  }
+}

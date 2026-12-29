@@ -1,0 +1,19 @@
+{
+  "name": "Four colours, eight neighbours",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "family": 1,
+    "states": 4,
+    "threshold": 3,
+    "neighbours": 1,
+    "generation": 500
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

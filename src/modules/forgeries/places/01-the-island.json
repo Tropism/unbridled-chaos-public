@@ -1,0 +1,16 @@
+{
+  "name": "The island",
+  "module": "forgeries",
+  "view": {
+    "x": -58,
+    "y": 27,
+    "height": 1.15
+  },
+  "params": {
+    "kind": 0,
+    "shown": 0
+  },
+  "colour": {
+    "palette": "Atlas"
+  }
+}

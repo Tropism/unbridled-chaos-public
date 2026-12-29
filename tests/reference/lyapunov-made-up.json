@@ -1,0 +1,17 @@
+{
+  "module": "lyapunov",
+  "view": {
+    "x": 3.6,
+    "y": 3.4,
+    "height": 0.6
+  },
+  "params": {
+    "sequence": 7,
+    "length": 5,
+    "pattern": 11
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.55
+  }
+}

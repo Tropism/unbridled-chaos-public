@@ -1,0 +1,31 @@
+{
+ "module": "chaosgame",
+ "view": {
+  "x": 0.25,
+  "y": 0.125,
+  "height": 2.7
+ },
+ "params": {
+  "game": 0,
+  "corners": 4,
+  "jump": 0.5,
+  "rule": 1,
+  "extras": 0,
+  "twist": 0,
+  "colourBy": 2,
+  "placed": 1,
+  "placedCount": 4,
+  "k0x": -1.0,
+  "k0y": -0.75,
+  "k1x": 1.5,
+  "k1y": -1.0,
+  "k2x": 0.75,
+  "k2y": 1.25,
+  "k3x": -0.5,
+  "k3y": 0.5
+ },
+ "colour": {
+  "palette": "Glacier",
+  "offset": 0.2
+ }
+}

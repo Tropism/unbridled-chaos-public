@@ -1,0 +1,19 @@
+{
+  "name": "Lorenz's butterfly",
+  "module": "attractors",
+  "view": {
+    "x": -70,
+    "y": 12,
+    "height": 70
+  },
+  "params": {
+    "system": 0
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0.0,
+    "stretch": 1.0,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

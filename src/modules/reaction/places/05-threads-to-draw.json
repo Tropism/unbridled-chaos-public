@@ -1,0 +1,19 @@
+{
+  "name": "Threads to draw",
+  "module": "reaction",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 360
+  },
+  "params": {
+    "pattern": 4,
+    "start": 2,
+    "generation": 0,
+    "brush": 3,
+    "speed": 1200
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

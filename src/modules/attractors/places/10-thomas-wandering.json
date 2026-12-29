@@ -1,0 +1,21 @@
+{
+  "name": "Thomas, lightly damped",
+  "module": "attractors",
+  "view": {
+    "x": 40,
+    "y": 30,
+    "height": 30
+  },
+  "params": {
+    "system": 3,
+    "thomasB": 0.1,
+    "points": 1500
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0.0,
+    "stretch": 1.0,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

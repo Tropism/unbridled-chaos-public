@@ -1,0 +1,19 @@
+{
+  "name": "A hundredth of the map",
+  "module": "forgeries",
+  "view": {
+    "x": -58,
+    "y": 27,
+    "height": 1.15
+  },
+  "params": {
+    "kind": 0,
+    "patchX": 0.31,
+    "patchY": -0.42,
+    "patchSize": 0.03,
+    "shown": 0
+  },
+  "colour": {
+    "palette": "Atlas"
+  }
+}

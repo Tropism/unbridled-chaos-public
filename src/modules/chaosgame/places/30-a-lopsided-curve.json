@@ -1,0 +1,23 @@
+{
+  "name": "A lopsided curve",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.5,
+    "y": 0.12,
+    "height": 0.9
+  },
+  "params": {
+    "game": 6,
+    "bends": 3,
+    "colourBy": 2,
+    "b0x": 0.2,
+    "b0y": 0.3,
+    "b1x": 0.55,
+    "b1y": -0.1,
+    "b2x": 0.7,
+    "b2y": 0.25
+  },
+  "colour": {
+    "palette": "Spectrum"
+  }
+}

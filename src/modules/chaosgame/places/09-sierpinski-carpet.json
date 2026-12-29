@@ -1,0 +1,21 @@
+{
+  "name": "Sierpinski's carpet",
+  "module": "chaosgame",
+  "view": {
+    "x": -1e-06,
+    "y": -3e-06,
+    "height": 1.767754
+  },
+  "params": {
+    "game": 0,
+    "corners": 4,
+    "jump": 0.666667,
+    "rule": 0,
+    "extras": 2,
+    "twist": 0,
+    "colourBy": 0
+  },
+  "colour": {
+    "palette": "Copper"
+  }
+}

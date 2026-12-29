@@ -1,0 +1,20 @@
+{
+  "name": "The ring",
+  "module": "density",
+  "view": {
+    "x": 0.0060535772017336065,
+    "y": -0.0865226757499602,
+    "height": 6.052700318647036
+  },
+  "params": {
+    "map": 2,
+    "colourBy": 1,
+    "svenssonA": 1.4,
+    "svenssonB": 1.56,
+    "svenssonC": 1.4,
+    "svenssonD": -2.56
+  },
+  "colour": {
+    "palette": "Electric"
+  }
+}

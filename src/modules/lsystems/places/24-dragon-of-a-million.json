@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "A dragon of a million lines",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 3,
+    "dragonGenerations": 20,
+    "brightness": 2.5
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "Zircon Zity: the towers",
+  "view": {
+    "x": 3.75,
+    "y": 3.2,
+    "height": 0.2
+  },
+  "params": {
+    "sequence": 6
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0.4
+  }
+}

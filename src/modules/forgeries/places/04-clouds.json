@@ -1,0 +1,16 @@
+{
+  "name": "Clouds",
+  "module": "forgeries",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 3
+  },
+  "params": {
+    "kind": 3,
+    "shown": 3
+  },
+  "colour": {
+    "palette": "Atlas"
+  }
+}

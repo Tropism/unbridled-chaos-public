@@ -1,0 +1,16 @@
+{
+  "name": "A magnet that pushes",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5
+  },
+  "params": {
+    "middle": 2
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.2
+  }
+}

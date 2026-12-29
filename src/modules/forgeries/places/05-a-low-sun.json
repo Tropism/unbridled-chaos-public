@@ -1,0 +1,18 @@
+{
+  "name": "A low sun",
+  "module": "forgeries",
+  "view": {
+    "x": -58,
+    "y": 30,
+    "height": 1.05
+  },
+  "params": {
+    "kind": 0,
+    "sunHeight": 14,
+    "sun": 250,
+    "shown": 0
+  },
+  "colour": {
+    "palette": "Atlas"
+  }
+}

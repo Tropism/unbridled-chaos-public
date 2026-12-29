@@ -1,0 +1,32 @@
+{
+  "name": "Four apart",
+  "module": "circles",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 4.2
+  },
+  "params": {
+    "count": 4,
+    "c0x": -1.1,
+    "c0y": 0.5,
+    "c0r": 0.8,
+    "c0out": 0,
+    "c1x": 1.0,
+    "c1y": 0.7,
+    "c1r": 0.7,
+    "c1out": 0,
+    "c2x": 0.1,
+    "c2y": -1.0,
+    "c2r": 0.75,
+    "c2out": 0,
+    "c3x": 0.0,
+    "c3y": 0.35,
+    "c3r": 0.3,
+    "c3out": 0
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.1
+  }
+}

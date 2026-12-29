@@ -1,0 +1,22 @@
+{
+  "name": "A still pond",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "family": 2,
+    "recovery": 8,
+    "neighbours": 1,
+    "density": 0,
+    "generation": 0,
+    "speed": 30,
+    "draw": 1,
+    "brush": 3
+  },
+  "colour": {
+    "palette": "Electric"
+  }
+}

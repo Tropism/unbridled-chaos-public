@@ -1,0 +1,20 @@
+{
+  "name": "Curtains",
+  "module": "density",
+  "view": {
+    "x": 0.16346100393193086,
+    "y": -0.00039237091912136535,
+    "height": 5.728985851626521
+  },
+  "params": {
+    "map": 0,
+    "colourBy": 1,
+    "cliffordA": 0.883,
+    "cliffordB": 2.959,
+    "cliffordC": 1.932,
+    "cliffordD": -1.292
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

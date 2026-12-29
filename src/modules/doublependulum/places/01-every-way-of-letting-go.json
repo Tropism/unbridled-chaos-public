@@ -1,0 +1,13 @@
+{
+  "name": "Every way of letting go",
+  "module": "doublependulum",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 6.9
+  },
+  "params": {},
+  "colour": {
+    "palette": "Dusk"
+  }
+}

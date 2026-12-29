@@ -1,0 +1,16 @@
+{
+  "module": "lsystems",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 0,
+    "snowflakeGenerations": 4,
+    "thickness": 2.0
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

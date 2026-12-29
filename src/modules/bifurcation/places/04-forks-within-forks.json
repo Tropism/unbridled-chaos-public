@@ -1,0 +1,16 @@
+{
+  "name": "Forks within forks",
+  "module": "bifurcation",
+  "view": {
+    "x": 6.914334750000001,
+    "y": 0.390625,
+    "height": 0.1718727187499998
+  },
+  "params": {
+    "map": 0,
+    "widen": 1.9713
+  },
+  "colour": {
+    "palette": "Autumn"
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "module": "magnets",
+ "view": {
+  "x": 1.2,
+  "y": 0.9,
+  "height": 0.03
+ },
+ "params": {
+  "friction": 0.1
+ },
+ "colour": {
+  "palette": "Lagoon",
+  "offset": 0.2
+ }
+}

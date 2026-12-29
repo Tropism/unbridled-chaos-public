@@ -1,0 +1,23 @@
+{
+  "module": "roots",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 3.2
+  },
+  "params": {
+    "count": 3,
+    "r0x": 1.0,
+    "r0y": 0.0,
+    "r0twice": 1,
+    "r1x": -0.5,
+    "r1y": 0.8660254,
+    "r2x": -0.5,
+    "r2y": -0.8660254,
+    "stride": 1.5
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0.1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Seahorse Valley",
+  "module": "mandelbrot",
+  "view": {
+    "x": -0.7453,
+    "y": 0.1127,
+    "height": 0.0065
+  },
+  "params": {
+    "iterations": 0
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

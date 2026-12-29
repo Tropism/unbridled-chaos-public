@@ -1,0 +1,19 @@
+{
+  "name": "Life, close up",
+  "module": "universes",
+  "view": {
+    "x": 20,
+    "y": 10,
+    "height": 40
+  },
+  "params": {
+    "family": 0,
+    "rule": 0,
+    "generation": 60,
+    "speed": 4,
+    "glow": 6
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

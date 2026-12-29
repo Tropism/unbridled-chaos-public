@@ -1,0 +1,16 @@
+{
+  "name": "Speckled, close to",
+  "module": "doublependulum",
+  "view": {
+    "x": 1.28,
+    "y": 1.79,
+    "height": 0.3
+  },
+  "params": {
+    "watch": 100,
+    "together": 6
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

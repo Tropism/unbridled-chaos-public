@@ -1,0 +1,19 @@
+{
+  "name": "Aizawa's globe",
+  "module": "attractors",
+  "view": {
+    "x": 20,
+    "y": 18,
+    "height": 4.4
+  },
+  "params": {
+    "system": 2
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.0,
+    "stretch": 1.0,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

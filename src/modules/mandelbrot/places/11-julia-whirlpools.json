@@ -1,0 +1,25 @@
+{
+  "name": "Julia: whirlpools",
+  "module": "mandelbrot",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 2.2
+  },
+  "params": {
+    "iterations": 0,
+    "julia": 1,
+    "cx": -0.8,
+    "cy": 0.156,
+    "mapX": -0.8,
+    "mapY": 0.156,
+    "mapHeight": 0.5
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

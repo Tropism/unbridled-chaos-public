@@ -1,0 +1,18 @@
+{
+  "name": "Koch's curve, with steeper tents",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.499733,
+    "y": 0.229025,
+    "height": 0.851675
+  },
+  "params": {
+    "game": 4,
+    "kochAngle": 85,
+    "colourBy": 2
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.3
+  }
+}

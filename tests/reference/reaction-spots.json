@@ -1,0 +1,17 @@
+{
+  "module": "reaction",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 180
+  },
+  "params": {
+    "pattern": 0,
+    "size": 0,
+    "generation": 3000,
+    "running": 0
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

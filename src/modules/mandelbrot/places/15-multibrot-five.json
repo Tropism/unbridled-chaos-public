@@ -1,0 +1,21 @@
+{
+  "name": "Multibrot: the fifth power",
+  "module": "mandelbrot",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 2.6
+  },
+  "params": {
+    "iterations": 0,
+    "formula": 1,
+    "power": 5
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "A short stride",
+  "module": "roots",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 3.2
+  },
+  "params": {
+    "count": 4,
+    "r0x": 1.0,
+    "r0y": 0.0,
+    "r1x": 0.0,
+    "r1y": 1.0,
+    "r2x": -1.0,
+    "r2y": 0.0,
+    "r3x": 0.0,
+    "r3y": -1.0,
+    "stride": 0.4
+  },
+  "colour": {
+    "palette": "Moss and gold",
+    "offset": 0.1
+  }
+}

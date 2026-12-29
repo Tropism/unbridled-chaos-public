@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "The swallow",
+  "view": {
+    "x": 3.84,
+    "y": 3.84,
+    "height": 0.06
+  },
+  "params": {
+    "sequence": 0
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0.6425
+  }
+}

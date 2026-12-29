@@ -1,0 +1,22 @@
+{
+  "name": "A cross of crosses",
+  "module": "chaosgame",
+  "view": {
+    "x": -2e-06,
+    "y": -1e-06,
+    "height": 1.767764
+  },
+  "params": {
+    "game": 0,
+    "corners": 4,
+    "jump": 0.666667,
+    "rule": 0,
+    "extras": 1,
+    "twist": 0,
+    "colourBy": 1
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.3
+  }
+}

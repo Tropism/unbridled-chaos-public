@@ -1,0 +1,18 @@
+{
+  "module": "mandelbrot",
+  "view": {
+    "x": -0.7453,
+    "y": 0.1127,
+    "height": 0.0065
+  },
+  "params": {
+    "iterations": 0
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0.3,
+    "stretch": 2.5,
+    "smoothness": 0.35,
+    "cycle": 0
+  }
+}

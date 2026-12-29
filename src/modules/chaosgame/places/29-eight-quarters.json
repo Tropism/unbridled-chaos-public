@@ -1,0 +1,32 @@
+{
+  "name": "Eight stretches a quarter as long",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.5,
+    "y": 0.0,
+    "height": 0.95
+  },
+  "params": {
+    "game": 6,
+    "bends": 7,
+    "colourBy": 2,
+    "b0x": 0.25,
+    "b0y": 0.0,
+    "b1x": 0.25,
+    "b1y": 0.25,
+    "b2x": 0.5,
+    "b2y": 0.25,
+    "b3x": 0.5,
+    "b3y": 0.0,
+    "b4x": 0.5,
+    "b4y": -0.25,
+    "b5x": 0.75,
+    "b5y": -0.25,
+    "b6x": 0.75,
+    "b6y": 0.0
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0.35
+  }
+}

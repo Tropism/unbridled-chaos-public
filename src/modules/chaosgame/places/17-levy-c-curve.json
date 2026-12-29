@@ -1,0 +1,17 @@
+{
+  "name": "Lévy's C",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.499999,
+    "y": 0.375,
+    "height": 1.704536
+  },
+  "params": {
+    "game": 3,
+    "levyAngle": 45,
+    "colourBy": 0
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

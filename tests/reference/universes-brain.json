@@ -1,0 +1,17 @@
+{
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 144
+  },
+  "params": {
+    "family": 0,
+    "rule": 11,
+    "generation": 300,
+    "glow": 20
+  },
+  "colour": {
+    "palette": "Electric"
+  }
+}

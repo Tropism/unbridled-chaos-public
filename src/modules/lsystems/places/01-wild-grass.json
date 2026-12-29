@@ -1,0 +1,16 @@
+{
+  "module": "lsystems",
+  "name": "Wild grass",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 7,
+    "plantGenerations": 6
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

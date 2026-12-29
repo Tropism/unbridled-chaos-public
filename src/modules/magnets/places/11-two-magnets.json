@@ -1,0 +1,16 @@
+{
+  "name": "Two magnets",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5
+  },
+  "params": {
+    "magnets": 2
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0.1
+  }
+}

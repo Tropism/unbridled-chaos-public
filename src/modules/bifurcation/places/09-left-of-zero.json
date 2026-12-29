@@ -1,0 +1,16 @@
+{
+  "name": "Left of zero",
+  "module": "bifurcation",
+  "view": {
+    "x": -4.2108,
+    "y": 0.390625,
+    "height": 1.7968500000000003
+  },
+  "params": {
+    "map": 0,
+    "widen": 2.904
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "A fourth in the middle",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 3.6
+  },
+  "params": {
+    "middle": 1
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0.1
+  }
+}

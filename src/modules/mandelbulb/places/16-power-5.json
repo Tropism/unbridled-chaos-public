@@ -1,0 +1,17 @@
+{
+  "name": "Power 5",
+  "module": "mandelbulb",
+  "view": {
+    "x": -62,
+    "y": 24,
+    "height": 3.27032
+  },
+  "params": {
+    "power": 5
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

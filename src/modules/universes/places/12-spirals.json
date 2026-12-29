@@ -1,0 +1,20 @@
+{
+  "name": "Spirals",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "family": 1,
+    "states": 14,
+    "threshold": 1,
+    "neighbours": 0,
+    "generation": 1200,
+    "speed": 20
+  },
+  "colour": {
+    "palette": "Spectrum"
+  }
+}

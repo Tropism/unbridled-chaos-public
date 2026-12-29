@@ -1,0 +1,30 @@
+{
+  "name": "A triangle pulled askew",
+  "module": "chaosgame",
+  "view": {
+    "x": -0.125,
+    "y": 0.375,
+    "height": 2.7
+  },
+  "params": {
+    "game": 0,
+    "corners": 3,
+    "jump": 0.5,
+    "rule": 0,
+    "extras": 0,
+    "twist": 0,
+    "colourBy": 1,
+    "placed": 1,
+    "placedCount": 3,
+    "k0x": -1.5,
+    "k0y": -0.75,
+    "k1x": 1.25,
+    "k1y": -0.5,
+    "k2x": 0.25,
+    "k2y": 1.5
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0.25
+  }
+}

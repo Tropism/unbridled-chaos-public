@@ -1,0 +1,21 @@
+{
+  "name": "The glider gun, much later",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "family": 0,
+    "rule": 0,
+    "start": 3,
+    "generation": 19000,
+    "glow": 12,
+    "speed": 30,
+    "size": 1
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

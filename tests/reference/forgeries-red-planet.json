@@ -1,0 +1,18 @@
+{
+  "module": "forgeries",
+  "view": {
+    "x": 20,
+    "y": 10,
+    "height": 1.25
+  },
+  "params": {
+    "kind": 2,
+    "seed": 11,
+    "sea": -1,
+    "shown": 2
+  },
+  "colour": {
+    "palette": "Ember",
+    "stretch": 0.6
+  }
+}

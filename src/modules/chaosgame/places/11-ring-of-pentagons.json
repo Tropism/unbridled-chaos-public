@@ -1,0 +1,22 @@
+{
+  "name": "A ring of pentagons",
+  "module": "chaosgame",
+  "view": {
+    "x": -0.000274,
+    "y": 0.095184,
+    "height": 2.260496
+  },
+  "params": {
+    "game": 0,
+    "corners": 5,
+    "jump": 0.618034,
+    "rule": 0,
+    "extras": 0,
+    "twist": 0,
+    "colourBy": 2
+  },
+  "colour": {
+    "palette": "Autumn",
+    "offset": 0.2
+  }
+}

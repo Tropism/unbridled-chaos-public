@@ -1,0 +1,16 @@
+{
+  "module": "lsystems",
+  "name": "The Hilbert curve",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 5,
+    "hilbertGenerations": 6
+  },
+  "colour": {
+    "palette": "Spectrum"
+  }
+}

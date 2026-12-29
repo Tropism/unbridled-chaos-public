@@ -1,0 +1,26 @@
+{
+  "module": "tree",
+  "view": {
+    "x": -0.205,
+    "y": 2.474,
+    "height": 5.74
+  },
+  "params": {
+    "count": 3,
+    "b0x": -0.317861,
+    "b0y": 1.16901,
+    "b1x": 0.305297,
+    "b1y": 1.190771,
+    "b2x": -0.058595,
+    "b2y": 1.837954,
+    "alike": 0,
+    "colourBy": 1,
+    "thickness": 1.5,
+    "drawn": 0.97,
+    "generations3": 11
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.2
+  }
+}

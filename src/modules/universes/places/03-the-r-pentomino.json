@@ -1,0 +1,20 @@
+{
+  "name": "The R-pentomino",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 160
+  },
+  "params": {
+    "family": 0,
+    "rule": 0,
+    "start": 2,
+    "generation": 240,
+    "glow": 60,
+    "speed": 40
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

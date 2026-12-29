@@ -1,0 +1,25 @@
+{
+  "name": "Four in a row",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5.0
+  },
+  "params": {
+    "placed": 1,
+    "count": 4,
+    "m0x": -1.5,
+    "m0y": 0,
+    "m1x": -0.5,
+    "m1y": 0,
+    "m2x": 0.5,
+    "m2y": 0,
+    "m3x": 1.5,
+    "m3y": 0
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0.1
+  }
+}

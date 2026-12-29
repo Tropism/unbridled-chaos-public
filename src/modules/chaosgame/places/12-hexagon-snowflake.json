@@ -1,0 +1,21 @@
+{
+  "name": "Hexagon snowflake",
+  "module": "chaosgame",
+  "view": {
+    "x": -0.00027,
+    "y": -3.8e-05,
+    "height": 2.164919
+  },
+  "params": {
+    "game": 0,
+    "corners": 6,
+    "jump": 0.666667,
+    "rule": 0,
+    "extras": 1,
+    "twist": 0,
+    "colourBy": 0
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Power 3",
+  "module": "mandelbulb",
+  "view": {
+    "x": 30,
+    "y": 20,
+    "height": 3.88909
+  },
+  "params": {
+    "power": 3
+  },
+  "colour": {
+    "palette": "Moss and gold",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

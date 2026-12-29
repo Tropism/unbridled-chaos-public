@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "The snowflake's edge, close to",
+  "view": {
+    "x": 0.0,
+    "y": 0.93,
+    "height": 0.12
+  },
+  "params": {
+    "system": 0,
+    "snowflakeGenerations": 7,
+    "thickness": 2.0
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

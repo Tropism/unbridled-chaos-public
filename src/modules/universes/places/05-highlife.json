@@ -1,0 +1,17 @@
+{
+  "name": "HighLife",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "family": 0,
+    "rule": 1,
+    "generation": 300
+  },
+  "colour": {
+    "palette": "Autumn"
+  }
+}

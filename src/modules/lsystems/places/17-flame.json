@@ -1,0 +1,18 @@
+{
+  "module": "lsystems",
+  "name": "The bush at 10 degrees: a flame",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 8,
+    "bushGenerations": 5,
+    "bushAngle": 10,
+    "colourBy": 1
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

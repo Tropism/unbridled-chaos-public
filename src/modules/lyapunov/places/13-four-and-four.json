@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "Four and four",
+  "view": {
+    "x": 3.5,
+    "y": 3.5,
+    "height": 0.7
+  },
+  "params": {
+    "sequence": 4
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.85
+  }
+}

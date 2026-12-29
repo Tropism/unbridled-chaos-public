@@ -1,0 +1,16 @@
+{
+  "name": "The window of three",
+  "module": "bifurcation",
+  "view": {
+    "x": 104.79534975000001,
+    "y": 0.390625,
+    "height": 0.8437491562500025
+  },
+  "params": {
+    "map": 0,
+    "widen": 27.2727
+  },
+  "colour": {
+    "palette": "Lagoon"
+  }
+}

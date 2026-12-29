@@ -1,0 +1,16 @@
+{
+  "name": "Four magnets",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5
+  },
+  "params": {
+    "magnets": 4
+  },
+  "colour": {
+    "palette": "Electric",
+    "offset": 0.15
+  }
+}

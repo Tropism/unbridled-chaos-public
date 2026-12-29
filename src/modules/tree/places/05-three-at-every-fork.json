@@ -1,0 +1,23 @@
+{
+  "name": "Three at every fork",
+  "module": "tree",
+  "view": {
+    "x": 0.0,
+    "y": 1.242,
+    "height": 2.882
+  },
+  "params": {
+    "count": 3,
+    "generations3": 9,
+    "b0x": -0.416161,
+    "b0y": 1.374713,
+    "b1x": 0.416161,
+    "b1y": 1.374713,
+    "b2x": -0.0,
+    "b2y": 1.6
+  },
+  "colour": {
+    "palette": "Moss and gold",
+    "offset": 0.0
+  }
+}

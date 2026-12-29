@@ -1,0 +1,15 @@
+{
+  "name": "The tent map: chaos at once",
+  "module": "bifurcation",
+  "view": {
+    "x": 1.5,
+    "y": 0.26041666666666663,
+    "height": 0.5625
+  },
+  "params": {
+    "map": 2
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

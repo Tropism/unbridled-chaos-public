@@ -1,0 +1,20 @@
+{
+  "module": "buddhabrot",
+  "name": "Given only twenty goes",
+  "view": {
+    "x": 0.0,
+    "y": 0.35,
+    "height": 3.7
+  },
+  "params": {
+    "runs": 0,
+    "longest": 20,
+    "shortest": 1,
+    "brightness": 0.5,
+    "colourBy": 0,
+    "upright": 1
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

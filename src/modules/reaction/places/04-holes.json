@@ -1,0 +1,16 @@
+{
+  "name": "Holes",
+  "module": "reaction",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 360
+  },
+  "params": {
+    "pattern": 3,
+    "generation": 6000
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

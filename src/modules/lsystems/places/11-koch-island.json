@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "A Koch island",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 1,
+    "islandGenerations": 4,
+    "thickness": 2.0
+  },
+  "colour": {
+    "palette": "Copper"
+  }
+}

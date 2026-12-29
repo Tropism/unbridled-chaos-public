@@ -1,0 +1,19 @@
+{
+  "name": "Chen's tangle",
+  "module": "attractors",
+  "view": {
+    "x": -65,
+    "y": 10,
+    "height": 84
+  },
+  "params": {
+    "system": 5
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0.0,
+    "stretch": 1.0,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

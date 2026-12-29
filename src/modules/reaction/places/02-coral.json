@@ -1,0 +1,16 @@
+{
+  "name": "Coral",
+  "module": "reaction",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 360
+  },
+  "params": {
+    "pattern": 1,
+    "generation": 7000
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

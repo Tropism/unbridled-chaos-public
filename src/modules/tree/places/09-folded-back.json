@@ -1,0 +1,21 @@
+{
+  "name": "Folded back",
+  "module": "tree",
+  "view": {
+    "x": 0.0,
+    "y": 0.5,
+    "height": 1.16
+  },
+  "params": {
+    "count": 2,
+    "generations2": 15,
+    "b0x": -0.414861,
+    "b0y": 0.53925,
+    "b1x": 0.414861,
+    "b1y": 0.53925
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.3
+  }
+}

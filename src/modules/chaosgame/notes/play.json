@@ -1,0 +1,25 @@
+{
+  "name": "The chaos game, played slowly",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.0,
+    "y": 0.25,
+    "height": 1.875
+  },
+  "params": {
+    "game": 0,
+    "corners": 3,
+    "jump": 0.5,
+    "rule": 0,
+    "extras": 0,
+    "twist": 0,
+    "colourBy": 0,
+    "picture": 0,
+    "jumps": 0,
+    "playing": 1,
+    "played": 0
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

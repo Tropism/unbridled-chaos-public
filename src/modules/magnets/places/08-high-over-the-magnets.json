@@ -1,0 +1,16 @@
+{
+  "name": "High over the magnets",
+  "module": "magnets",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 5
+  },
+  "params": {
+    "height": 0.6
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.2
+  }
+}

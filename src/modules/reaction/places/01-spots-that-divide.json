@@ -1,0 +1,17 @@
+{
+  "name": "Spots that divide",
+  "module": "reaction",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 360
+  },
+  "params": {
+    "pattern": 0,
+    "generation": 5000,
+    "speed": 600
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

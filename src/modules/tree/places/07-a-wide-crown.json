@@ -1,0 +1,21 @@
+{
+  "name": "A wide crown",
+  "module": "tree",
+  "view": {
+    "x": 0.0,
+    "y": 1.158,
+    "height": 2.688
+  },
+  "params": {
+    "count": 2,
+    "generations2": 14,
+    "b0x": -0.582745,
+    "b0y": 1.309851,
+    "b1x": 0.582745,
+    "b1y": 1.309851
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.4
+  }
+}

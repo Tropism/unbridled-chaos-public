@@ -1,0 +1,18 @@
+{
+  "module": "sandpiles",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 144
+  },
+  "params": {
+    "size": 0,
+    "pile": 2000,
+    "level": 2,
+    "generation": 4000,
+    "running": 0
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

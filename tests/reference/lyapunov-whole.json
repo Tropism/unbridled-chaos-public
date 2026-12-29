@@ -1,0 +1,15 @@
+{
+  "module": "lyapunov",
+  "view": {
+    "x": 1.0,
+    "y": 1.0,
+    "height": 6.4
+  },
+  "params": {
+    "sequence": 0
+  },
+  "colour": {
+    "palette": "Deep blue to amber",
+    "offset": 0.6425
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Cobweb: almost a cycle of three",
+  "module": "bifurcation",
+  "view": {
+    "x": 0.5,
+    "y": 0.5,
+    "height": 1.12
+  },
+  "params": {
+    "map": 0,
+    "show": 1,
+    "logisticAt": 3.8282,
+    "goes": 220
+  },
+  "colour": {
+    "palette": "Copper"
+  }
+}

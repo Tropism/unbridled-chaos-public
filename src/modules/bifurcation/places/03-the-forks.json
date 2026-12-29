@@ -1,0 +1,16 @@
+{
+  "name": "The forks",
+  "module": "bifurcation",
+  "view": {
+    "x": 4.527813999999999,
+    "y": 0.46875,
+    "height": 0.5625045000000002
+  },
+  "params": {
+    "map": 0,
+    "widen": 1.3889
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

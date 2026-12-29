@@ -1,0 +1,20 @@
+{
+  "name": "A glider gun",
+  "module": "universes",
+  "view": {
+    "x": -150,
+    "y": 90,
+    "height": 110
+  },
+  "params": {
+    "family": 0,
+    "rule": 0,
+    "start": 3,
+    "generation": 300,
+    "glow": 40,
+    "speed": 20
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

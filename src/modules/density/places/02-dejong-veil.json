@@ -1,0 +1,20 @@
+{
+  "name": "De Jong's veil",
+  "module": "density",
+  "view": {
+    "x": -0.0002190851772634339,
+    "y": -2.9677747857337344e-05,
+    "height": 4.999887544088182
+  },
+  "params": {
+    "map": 1,
+    "colourBy": 0,
+    "dejongA": 1.4,
+    "dejongB": -2.3,
+    "dejongC": 2.4,
+    "dejongD": -2.1
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

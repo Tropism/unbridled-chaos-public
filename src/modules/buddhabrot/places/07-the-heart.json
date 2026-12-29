@@ -1,0 +1,20 @@
+{
+  "module": "buddhabrot",
+  "name": "The heart",
+  "view": {
+    "x": 0.0,
+    "y": 0.05,
+    "height": 1.3
+  },
+  "params": {
+    "runs": 0,
+    "longest": 2000,
+    "shortest": 40,
+    "brightness": 1.0,
+    "colourBy": 0,
+    "upright": 1
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

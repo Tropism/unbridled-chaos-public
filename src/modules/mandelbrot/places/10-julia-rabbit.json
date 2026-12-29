@@ -1,0 +1,25 @@
+{
+  "name": "Julia: Douady's rabbit",
+  "module": "mandelbrot",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 2.6
+  },
+  "params": {
+    "iterations": 0,
+    "julia": 1,
+    "cx": -0.1226,
+    "cy": 0.7449,
+    "mapX": -0.1226,
+    "mapY": 0.7449,
+    "mapHeight": 0.6
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

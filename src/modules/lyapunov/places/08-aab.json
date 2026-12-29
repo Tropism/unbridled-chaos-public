@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "AAB",
+  "view": {
+    "x": 2.2,
+    "y": 3.0,
+    "height": 2.3
+  },
+  "params": {
+    "sequence": 1
+  },
+  "colour": {
+    "palette": "Moss and gold",
+    "offset": 0.75
+  }
+}

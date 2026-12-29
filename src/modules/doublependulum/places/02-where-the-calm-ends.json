@@ -1,0 +1,15 @@
+{
+  "name": "Where the calm ends",
+  "module": "doublependulum",
+  "view": {
+    "x": 1.8,
+    "y": 0.7,
+    "height": 1.8
+  },
+  "params": {
+    "together": 6
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

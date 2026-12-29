@@ -1,0 +1,20 @@
+{
+  "name": "Aizawa with more twist",
+  "module": "attractors",
+  "view": {
+    "x": 110,
+    "y": 25,
+    "height": 4.6
+  },
+  "params": {
+    "system": 2,
+    "aizawaF": 0.4
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.0,
+    "stretch": 1.0,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "A window of five",
+  "module": "bifurcation",
+  "view": {
+    "x": 431.5960963,
+    "y": 0.390625,
+    "height": 0.8437498874999936
+  },
+  "params": {
+    "map": 0,
+    "widen": 115.3846
+  },
+  "colour": {
+    "palette": "Deep blue to amber"
+  }
+}

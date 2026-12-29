@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "The Hilbert curve, leaning",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 5,
+    "hilbertGenerations": 6,
+    "hilbertAngle": 85
+  },
+  "colour": {
+    "palette": "Spectrum"
+  }
+}

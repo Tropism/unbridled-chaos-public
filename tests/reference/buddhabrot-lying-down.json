@@ -1,0 +1,19 @@
+{
+  "module": "buddhabrot",
+  "view": {
+    "x": -0.4,
+    "y": 0.0,
+    "height": 3.2
+  },
+  "params": {
+    "runs": 0,
+    "longest": 500,
+    "shortest": 10,
+    "brightness": 1.0,
+    "colourBy": 0,
+    "upright": 0
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

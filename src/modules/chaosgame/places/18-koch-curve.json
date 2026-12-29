@@ -1,0 +1,18 @@
+{
+  "name": "Koch's curve",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.499982,
+    "y": 0.144336,
+    "height": 0.852239
+  },
+  "params": {
+    "game": 4,
+    "kochAngle": 60,
+    "colourBy": 2
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.35
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "module": "lsystems",
+  "name": "Grown by chance",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 13,
+    "chanceGenerations": 7,
+    "seed": 3
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

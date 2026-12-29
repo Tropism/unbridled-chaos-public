@@ -1,0 +1,16 @@
+{
+  "name": "On the way in",
+  "module": "bifurcation",
+  "view": {
+    "x": 3.25,
+    "y": 0.390625,
+    "height": 0.84375
+  },
+  "params": {
+    "map": 0,
+    "settle": 1
+  },
+  "colour": {
+    "palette": "Electric"
+  }
+}

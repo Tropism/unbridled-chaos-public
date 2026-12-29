@@ -1,0 +1,20 @@
+{
+  "name": "A knot of ribbons",
+  "module": "density",
+  "view": {
+    "x": -0.054731740577583676,
+    "y": -0.45014557367103236,
+    "height": 3.8666438011168367
+  },
+  "params": {
+    "map": 1,
+    "colourBy": 0,
+    "dejongA": -0.827,
+    "dejongB": -1.637,
+    "dejongC": 1.659,
+    "dejongD": -0.943
+  },
+  "colour": {
+    "palette": "Moss and gold"
+  }
+}

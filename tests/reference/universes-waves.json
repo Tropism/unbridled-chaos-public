@@ -1,0 +1,18 @@
+{
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 144
+  },
+  "params": {
+    "family": 2,
+    "recovery": 6,
+    "neighbours": 0,
+    "density": 0.3,
+    "generation": 400
+  },
+  "colour": {
+    "palette": "Electric"
+  }
+}

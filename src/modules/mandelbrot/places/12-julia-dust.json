@@ -1,0 +1,25 @@
+{
+  "name": "Julia: dust of spirals",
+  "module": "mandelbrot",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 2.4
+  },
+  "params": {
+    "iterations": 0,
+    "julia": 1,
+    "cx": 0.285,
+    "cy": 0.01,
+    "mapX": 0.285,
+    "mapY": 0.01,
+    "mapHeight": 0.3
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

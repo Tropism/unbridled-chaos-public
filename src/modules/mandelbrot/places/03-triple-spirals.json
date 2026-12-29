@@ -1,0 +1,19 @@
+{
+  "name": "Triple spirals",
+  "module": "mandelbrot",
+  "view": {
+    "x": -0.0755,
+    "y": 0.66,
+    "height": 0.008
+  },
+  "params": {
+    "iterations": 0
+  },
+  "colour": {
+    "palette": "Ember",
+    "offset": 0,
+    "stretch": 1,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

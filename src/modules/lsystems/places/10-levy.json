@@ -1,0 +1,16 @@
+{
+  "module": "lsystems",
+  "name": "The L\u00e9vy C curve",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 4,
+    "levyGenerations": 14
+  },
+  "colour": {
+    "palette": "Dusk"
+  }
+}

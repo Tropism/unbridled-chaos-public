@@ -1,0 +1,16 @@
+{
+  "module": "lyapunov",
+  "name": "A row of small ones",
+  "view": {
+    "x": 3.846,
+    "y": 3.846,
+    "height": 0.012
+  },
+  "params": {
+    "sequence": 0
+  },
+  "colour": {
+    "palette": "Copper",
+    "offset": 0.6
+  }
+}

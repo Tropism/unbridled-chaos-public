@@ -1,0 +1,15 @@
+{
+  "module": "lsystems",
+  "view": {
+    "x": 0.0,
+    "y": 0.0,
+    "height": 2.3
+  },
+  "params": {
+    "system": 3,
+    "dragonGenerations": 12
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

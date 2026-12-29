@@ -1,0 +1,18 @@
+{
+  "name": "Cobweb: settling",
+  "module": "bifurcation",
+  "view": {
+    "x": 0.5,
+    "y": 0.5,
+    "height": 1.12
+  },
+  "params": {
+    "map": 0,
+    "show": 1,
+    "logisticAt": 2.8,
+    "from": 0.1
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

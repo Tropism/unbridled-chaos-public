@@ -1,0 +1,21 @@
+{
+  "name": "At right angles",
+  "module": "tree",
+  "view": {
+    "x": 0.0,
+    "y": 1.492,
+    "height": 3.462
+  },
+  "params": {
+    "count": 2,
+    "generations2": 14,
+    "b0x": -0.5,
+    "b0y": 1.5,
+    "b1x": 0.5,
+    "b1y": 1.5
+  },
+  "colour": {
+    "palette": "Autumn",
+    "offset": 0.0
+  }
+}

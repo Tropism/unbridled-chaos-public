@@ -1,0 +1,20 @@
+{
+ "module": "chaosgame",
+ "view": {
+  "x": -6.9e-05,
+  "y": 2.5e-05,
+  "height": 1.767181
+ },
+ "params": {
+  "game": 0,
+  "corners": 4,
+  "jump": 0.5,
+  "rule": 2,
+  "extras": 0,
+  "twist": 0,
+  "colourBy": 2
+ },
+ "colour": {
+  "palette": "Dusk"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "A Fractal Dream",
+  "module": "density",
+  "view": {
+    "x": -6.101198848629252e-05,
+    "y": -0.00037583913140204483,
+    "height": 3.552784384028893
+  },
+  "params": {
+    "map": 3,
+    "colourBy": 0,
+    "dreamA": -0.966918,
+    "dreamB": 2.879879,
+    "dreamC": 0.765145,
+    "dreamD": 0.744728
+  },
+  "colour": {
+    "palette": "Lagoon"
+  }
+}

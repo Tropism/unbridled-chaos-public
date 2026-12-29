@@ -1,0 +1,6 @@
+{
+  "module": "mandelbrot",
+  "view": { "x": 0, "y": 0, "height": 0.6 },
+  "params": { "iterations": 0, "formula": 3, "roots": 7 },
+  "colour": { "palette": "Autumn" }
+}

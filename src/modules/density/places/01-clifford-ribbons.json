@@ -1,0 +1,20 @@
+{
+  "name": "Clifford's ribbons",
+  "module": "density",
+  "view": {
+    "x": 0.2807015562693649,
+    "y": 0.11445798711039523,
+    "height": 3.5475900545804655
+  },
+  "params": {
+    "map": 0,
+    "colourBy": 0,
+    "cliffordA": -1.4,
+    "cliffordB": 1.6,
+    "cliffordC": 1.0,
+    "cliffordD": 0.7
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

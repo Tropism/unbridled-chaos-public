@@ -1,0 +1,19 @@
+{
+  "name": "Thomas's maze",
+  "module": "attractors",
+  "view": {
+    "x": 30,
+    "y": 22,
+    "height": 11.5
+  },
+  "params": {
+    "system": 3
+  },
+  "colour": {
+    "palette": "Lagoon",
+    "offset": 0.0,
+    "stretch": 1.0,
+    "smoothness": 1,
+    "cycle": 0
+  }
+}

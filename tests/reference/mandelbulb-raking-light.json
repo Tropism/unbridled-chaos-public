@@ -1,0 +1,18 @@
+{
+  "module": "mandelbulb",
+  "view": {
+    "x": 20,
+    "y": 10,
+    "height": 3.03625
+  },
+  "params": {
+    "power": 8,
+    "lightTilt": 82,
+    "lightRound": 100
+  },
+  "colour": {
+    "palette": "Dusk",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

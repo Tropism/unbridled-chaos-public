@@ -1,0 +1,16 @@
+{
+  "name": "The middle, close up",
+  "module": "sandpiles",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 60
+  },
+  "params": {
+    "pile": 50000,
+    "generation": 11000
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

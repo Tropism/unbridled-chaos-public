@@ -1,0 +1,19 @@
+{
+  "name": "Seeds",
+  "module": "universes",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 160
+  },
+  "params": {
+    "family": 0,
+    "rule": 3,
+    "start": 1,
+    "generation": 60,
+    "glow": 40
+  },
+  "colour": {
+    "palette": "Glacier"
+  }
+}

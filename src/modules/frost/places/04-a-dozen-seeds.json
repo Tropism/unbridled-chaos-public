@@ -1,0 +1,17 @@
+{
+  "name": "A dozen seeds",
+  "module": "frost",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 288
+  },
+  "params": {
+    "start": 3,
+    "generation": 3000
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.0
+  }
+}

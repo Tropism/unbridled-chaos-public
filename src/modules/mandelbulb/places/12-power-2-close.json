@@ -1,0 +1,20 @@
+{
+  "name": "Power 2, close",
+  "module": "mandelbulb",
+  "view": {
+    "x": -62,
+    "y": 24,
+    "height": 0.829916
+  },
+  "params": {
+    "power": 2,
+    "tx": 0.354006839,
+    "ty": -0.665790031,
+    "tz": 0.335726404
+  },
+  "colour": {
+    "palette": "Autumn",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

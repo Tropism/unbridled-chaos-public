@@ -1,0 +1,20 @@
+{
+  "name": "Between the shelves",
+  "module": "mandelbulb",
+  "view": {
+    "x": 33,
+    "y": 30,
+    "height": 0.241016
+  },
+  "params": {
+    "power": 8,
+    "tx": 0.725433954,
+    "ty": 0.471102318,
+    "tz": 0.499396908
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.3,
+    "stretch": 0.6
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Sierpinski's triangle",
+  "module": "chaosgame",
+  "view": {
+    "x": 0.000437,
+    "y": 0.249886,
+    "height": 1.874715
+  },
+  "params": {
+    "game": 0,
+    "corners": 3,
+    "jump": 0.5,
+    "rule": 0,
+    "extras": 0,
+    "twist": 0,
+    "colourBy": 0
+  },
+  "colour": {
+    "palette": "Ember"
+  }
+}

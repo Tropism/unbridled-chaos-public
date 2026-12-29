@@ -1,0 +1,15 @@
+{
+  "name": "The sine map: the same forks",
+  "module": "bifurcation",
+  "view": {
+    "x": 0.8,
+    "y": 0.10416666666666666,
+    "height": 0.225
+  },
+  "params": {
+    "map": 1
+  },
+  "colour": {
+    "palette": "Copper"
+  }
+}

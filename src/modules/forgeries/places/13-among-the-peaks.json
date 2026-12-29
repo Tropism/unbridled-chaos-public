@@ -1,0 +1,17 @@
+{
+  "name": "Among the peaks",
+  "module": "forgeries",
+  "view": {
+    "x": -58,
+    "y": 30,
+    "height": 0.5
+  },
+  "params": {
+    "kind": 0,
+    "relief": 1.5,
+    "shown": 0
+  },
+  "colour": {
+    "palette": "Atlas"
+  }
+}

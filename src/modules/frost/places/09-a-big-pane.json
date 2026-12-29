@@ -1,0 +1,19 @@
+{
+  "name": "A big pane",
+  "module": "frost",
+  "view": {
+    "x": 0,
+    "y": 0,
+    "height": 576
+  },
+  "params": {
+    "start": 0,
+    "size": 2,
+    "generation": 13000,
+    "speed": 1000
+  },
+  "colour": {
+    "palette": "Glacier",
+    "offset": 0.0
+  }
+}

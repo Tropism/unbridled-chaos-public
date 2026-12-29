@@ -1,0 +1,15 @@
+{
+  "module": "forgeries",
+  "view": {
+    "x": -70,
+    "y": 18,
+    "height": 1.3
+  },
+  "params": {
+    "kind": 2,
+    "shown": 2
+  },
+  "colour": {
+    "palette": "Atlas"
+  }
+}

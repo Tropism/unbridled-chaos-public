@@ -1,0 +1,24 @@
+{
+  "name": "A frond",
+  "module": "tree",
+  "view": {
+    "x": -0.205,
+    "y": 2.474,
+    "height": 5.74
+  },
+  "params": {
+    "count": 3,
+    "generations3": 11,
+    "b0x": -0.317861,
+    "b0y": 1.16901,
+    "b1x": 0.305297,
+    "b1y": 1.190771,
+    "b2x": -0.058595,
+    "b2y": 1.837954,
+    "alike": 0
+  },
+  "colour": {
+    "palette": "Moss and gold",
+    "offset": 0.0
+  }
+}
