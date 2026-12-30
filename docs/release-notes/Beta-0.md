@@ -1,5 +1,7 @@
 The first beta of Unbridled Chaos: a free Windows program for playing with fractals and chaos. Fly into the Mandelbrot set, drag magnets under a pendulum, grow ferns, pour sand, and save what you find as a wallpaper, a poster or a video.
 
+![The program's window, showing the Julia set that its icon is drawn from](https://github.com/Tropism/unbridled-chaos-public/raw/main/docs/pictures/whirlpools.png)
+
 ## Get it
 
 1. Below, under **Assets**, download **UnbridledChaos-Beta-0.zip**. (Not "Source code": that is for building the program yourself.)
