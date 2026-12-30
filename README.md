@@ -1,8 +1,16 @@
 # Unbridled Chaos
 
-A free Windows program for playing with fractals and chaos: fly into the Mandelbrot set, drag
-magnets under a pendulum, grow ferns, pour sand, and save what you find as a wallpaper, a poster
-or a video. In the spirit of *James Gleick's CHAOS: The Software*, which Autodesk published at the start of the 1990s.
+A free Windows program for playing with fractals and chaos, in the spirit of *James Gleick's
+CHAOS: The Software*, which Autodesk published at the start of the 1990s.
+
+There are twenty kinds of picture in it, and most of them you can get your hands on. Fly into the
+Mandelbrot set, or the Julia set of any point, to a zoom of about 10²⁹⁷, and around the Mandelbulb
+and the strange attractors in three dimensions. Drag the magnets under a pendulum, the roots of an
+equation or the branches of a tree, and watch the whole picture change to suit. Let double
+pendulums go side by side, paint with chemicals, pour sand, plant frost, draw in the Game of Life,
+and make up a chaos game or a fractal flame of your own. Every picture has a short note on screen
+and longer pages behind it. Save what you find as a wallpaper, a poster, a video or a bookmark, or
+sit back and let the program wander by itself.
 
 ![Eight of its pictures: spirals in the Mandelbrot set, the Lorenz attractor, a fractal flame, the Mandelbulb, Barnsley's fern, two more flames and a map of magnets](docs/pictures/hero.png)
 
