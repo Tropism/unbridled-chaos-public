@@ -83,3 +83,41 @@ TEST_CASE("adapter: Windows' software graphics are known for what they are, mark
     CHECK_FALSE(uc::Gpu::softwareAdapter(0x8086, 0x8c, 0));
     CHECK_FALSE(uc::Gpu::softwareAdapter(0x1414, 0x8d, 0));
 }
+
+TEST_CASE("adapter: a heavy picture's bands go by the heaviest row seen, and are never much of the picture") {
+    // Nothing known: a sixteenth of the picture at a time, sixteen rows at the least.
+    CHECK(uc::Gpu::bandRows(1080, 1080, 0.0) == 68);
+    CHECK(uc::Gpu::bandRows(2160, 2160, 0.0) == 135);
+    CHECK(uc::Gpu::bandRows(108, 108, 0.0) == 16);
+    CHECK(uc::Gpu::bandRows(10, 10, 0.0) == 10);
+    // Light rows change nothing; heavy ones make a band what takes a quarter of a second.
+    CHECK(uc::Gpu::bandRows(2160, 2160, 1e-6) == 135);
+    CHECK(uc::Gpu::bandRows(2160, 2160, 0.01) == 25);
+    CHECK(uc::Gpu::bandRows(2160, 2160, 0.1) == 2);
+    CHECK(uc::Gpu::bandRows(2160, 2160, 5.0) == 1);  // (a row is the least there is)
+    // The last band is what is left.
+    CHECK(uc::Gpu::bandRows(2160, 7, 0.0) == 7);
+    CHECK(uc::Gpu::bandRows(2160, 7, 0.01) == 7);
+    CHECK(uc::Gpu::bandRows(2160, 1, 5.0) == 1);
+}
+
+TEST_CASE("adapter: how fast its shaders' loops go is measured, one pixel alone and many at once") {
+    Environment plain(L"UC_PRETEND", nullptr);
+    uc::Gpu gpu;
+    REQUIRE(gpu.create(nullptr, false));
+    const double go = gpu.secondsAGo(), many = gpu.goesASecond();
+    MESSAGE(gpu.adapterName() << ": a go takes " << go * 1e9 << " thousand-millionths of a second in one pixel; " << many
+                              << " goes a second in many");
+    CHECK(go > 0.0);
+    CHECK(go < 1e-3);
+    CHECK(many > 1.0 / go);         // (many pixels at once get through more than one alone)
+    CHECK(gpu.secondsAGo() == go);  // (measured once)
+    CHECK(gpu.goesASecond() == many);
+    // Made out to be a hundred times slower, the same graphics measure a hundred times slower.
+    Environment pretend(L"UC_PRETEND", L"slow-graphics");
+    uc::Gpu slow;
+    REQUIRE(slow.create(nullptr, false));
+    MESSAGE("made out to be slow: " << slow.secondsAGo() * 1e9 << " and " << slow.goesASecond());
+    CHECK(slow.secondsAGo() == doctest::Approx(100.0 * go));
+    CHECK(slow.goesASecond() == doctest::Approx(many / 100.0));
+}

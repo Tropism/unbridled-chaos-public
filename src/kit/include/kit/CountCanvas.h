@@ -73,7 +73,8 @@ public:
 
 private:
     bool ready(RenderContext& context, const CountJob& job);
-    void step(Gpu& gpu, const CountJob& job, bool seeding);
+    enum class Stepped { Whole, InStrips, PartWay };
+    Stepped step(Gpu& gpu, const CountJob& job, bool seeding, double lot, double deadline);
     bool count(Gpu& gpu, const CountJob& job, const View2D& view, int width, int height, double budget, bool restart);
     double perBin(const View2D& view, int height) const;
 
@@ -89,7 +90,18 @@ private:
     double points_ = 0.0;  // how many have been thrown at it
     double wanted_ = 0.0;  // how many it takes
     int passesAtOnce_ = 2;
-    Texture palette_;  // the colours' palette as a row of colours
+    // How long one row of the points takes to move on by a go of this rule, as last measured, in
+    // seconds (0: not known), and about how much work has been sent since the graphics were last
+    // waited for. A go of a heavy rule is more than slow graphics can be sent at once.
+    double rowSeconds_ = 0.0;
+    double owed_ = 0.0;
+    // A go being done in strips: how many rows of it are done (0: none is under way), how many
+    // the last strip had, and which go it is. It is carried on at the next call.
+    int row_ = 0;
+    int stripRows_ = 0;
+    uint32_t turn_ = 0;
+    int settlingLeft_ = 0;  // goes still owed before the counting begins
+    Texture palette_;       // the colours' palette as a row of colours
     std::string paletteName_;
     Texture settled_;  // the points as they were once placed and settled, for starting again from
     uint32_t settledPass_ = 0;

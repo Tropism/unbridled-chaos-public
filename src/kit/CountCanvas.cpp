@@ -15,6 +15,21 @@ namespace {
 
 // The points are a square this many a side: about a million of them.
 const int kSide = 1024;
+// The graphics are sent no more at once than they are thought to get through in this long (Windows
+// stops a driver at two seconds: this leaves room for a go that turns out several times heavier
+// than the last). And the first strip of a go whose weight is not known has this many rows.
+const double kLotSeconds = 0.25;
+const int kFirstStrip = 16;
+const int kStripGrowth = 8;
+// Where somebody is watching (a window's frames, which allow a hundredth of a second or so), a go
+// that takes longer than this is done in strips of this long, and the window is serviced between
+// them. A picture going to a file is not watched.
+const double kWatchedLot = 0.05;
+const double kUnwatchedSeconds = 0.1;
+// A call that begins another rule's picture is allowed this long for the goes that come before
+// the counting, whatever the frame allows: a rule changed at every frame (a slider being dragged)
+// would otherwise never get as far as a picture.
+const double kNewRuleSeconds = 0.25;
 const double kPointsAPass = static_cast<double>(kSide) * kSide;
 // A picture is finished when a pixel would have this many points in it, were they spread evenly over
 // the shape's box. (The busy places have many times more, the faint ones fewer: this sets how grainy
@@ -126,10 +141,22 @@ bool CountCanvas::ready(RenderContext& context, const CountJob& job) {
 }
 
 // Moves every point on by one go of the rule (or puts them at their starting places).
-void CountCanvas::step(Gpu& gpu, const CountJob& job, bool seeding) {
+//
+// A go is a million points' work, and for a heavy rule (the Buddhabrot's, whose points each follow
+// a run of thousands of goes of their own to find the next) that is seconds of work for slow
+// graphics: Windows stops a graphics driver that one lot of drawing keeps busy for two. So where
+// how long a go takes is not yet known, or is known to be longer than `lot` seconds, it is done
+// in strips of rows, each waited for and timed, each sized by the last to take about `lot`: the
+// same go, the same picture. A go in strips that is not done by `deadline` is left part-way
+// (PartWay) and carried on at the next call, so that a window goes on answering meanwhile. Where
+// a go is known to be quick it is sent whole and not waited for, as many as fit in kLotSeconds
+// between one wait and the next.
+CountCanvas::Stepped CountCanvas::step(Gpu& gpu, const CountJob& job, bool seeding, double lot, double deadline) {
+    const bool carriedOn = row_ > 0;
+    if (!carriedOn) turn_ = pass_++;
     StepConstants constants{};
     constants.seeding = seeding ? 1u : 0u;
-    constants.turn = pass_++;
+    constants.turn = turn_;
     constants.side = kSide;
     gpu.setConstants(stepConstants_.Get(), &constants, sizeof(constants));
     gpu.setConstants(ruleConstants_.Get(), rule_.data(), rule_.size());
@@ -137,13 +164,49 @@ void CountCanvas::step(Gpu& gpu, const CountJob& job, bool seeding) {
     ID3D11Buffer* buffers[2] = {ruleConstants_.Get(), stepConstants_.Get()};
     device->PSSetConstantBuffers(0, 2, buffers);
     ID3D11ShaderResourceView* before = places_[now_].resource.Get();
-    device->PSSetShaderResources(0, 1, &before);
-    const int next = 1 - now_;
-    gpu.drawRect(places_[next].target.Get(), {0, 0, kSide, kSide}, job.step->shader.Get());
     ID3D11ShaderResourceView* none = nullptr;
+    const int next = 1 - now_;
+    // (Putting the points at their starting places is no work at all. Windows' software graphics
+    // have nothing watching how long they take.)
+    const bool inStrips = carriedOn || (!seeding && !gpu.software() && (rowSeconds_ <= 0.0 || rowSeconds_ * kSide > lot));
+    if (!inStrips) {
+        device->PSSetShaderResources(0, 1, &before);
+        gpu.drawRect(places_[next].target.Get(), {0, 0, kSide, kSide}, job.step->shader.Get());
+        owed_ += rowSeconds_ * kSide;
+    } else {
+        if (!carriedOn) {
+            gpu.finish();  // (so that a strip's time is its own)
+            if (rowSeconds_ <= 0.0) stripRows_ = kFirstStrip / kStripGrowth;
+        }
+        while (row_ < kSide && !gpu.lost()) {
+            // As many rows as the last strip says take `lot` seconds, and no more than so many
+            // times what it had: the rows are not all as heavy as each other.
+            int rows = stripRows_ * kStripGrowth;
+            if (rowSeconds_ > 0.0) rows = static_cast<int>(std::min<double>(std::max(lot / rowSeconds_, 1.0), rows));
+            rows = std::min(std::max(rows, 1), kSide - row_);
+            device->PSSetShaderResources(0, 1, &before);
+            gpu.drawRect(places_[next].target.Get(), {0, row_, kSide, row_ + rows}, job.step->shader.Get());
+            gpu.finish();
+            rowSeconds_ = std::max(gpu.lastWait(), 1e-7) / rows;
+            stripRows_ = rows;
+            row_ += rows;
+            if (row_ < kSide && seconds() >= deadline) {
+                device->PSSetShaderResources(0, 1, &none);
+                device->OMSetRenderTargets(0, nullptr, nullptr);
+                return Stepped::PartWay;
+            }
+        }
+        row_ = 0;
+        owed_ = 0.0;
+    }
     device->PSSetShaderResources(0, 1, &none);
     device->OMSetRenderTargets(0, nullptr, nullptr);  // so that what was just drawn into can be read
     now_ = next;
+    if (!inStrips && owed_ > kLotSeconds && !gpu.software()) {
+        gpu.finish();
+        owed_ = 0.0;
+    }
+    return inStrips ? Stepped::InStrips : Stepped::Whole;
 }
 
 // Brings the count into line with the job and the view, and carries it on for about `budget`
@@ -173,28 +236,34 @@ bool CountCanvas::count(Gpu& gpu, const CountJob& job, const View2D& view, int w
     boxArea_ = job.boxArea > 0.0 ? job.boxArea : 1.0;
     if (another) hasShown_ = false;  // the last picture kept was of something else
     const bool carried = another && job.carriesOn && placed_ && !restart;
+    budget = std::min(std::max(budget, 0.001), 1.0);
+    // How long the graphics may be kept busy at a stretch by a go of the rule, and when a go that
+    // is being done in strips is left for the next call. (A saved picture's tile is finished in
+    // the call that begins it.)
+    const double lot = restart || budget >= kUnwatchedSeconds ? kLotSeconds : kWatchedLot;
+    // (A picture carried on from the last frame's is a new one at every frame, and has to get as
+    // far as being counted in each: nothing of it is left for the next call. Its rule is nearly
+    // the last frame's, and a go of it takes as long.)
+    const double deadline = restart || carried ? 1e300 : start + (another ? std::max(budget, kNewRuleSeconds) : budget);
     if (another) {
         rule_.assign(static_cast<const uint8_t*>(job.rule), static_cast<const uint8_t*>(job.rule) + job.ruleBytes);
-        if (!carried) {
+        if (carried) {
+            // (A go left part-way is finished under the rule as it now is; goes still owed stay owed.)
+            settlingLeft_ = std::max(settlingLeft_, std::min(job.settlingPasses, kCarriedPasses));
+        } else {
+            rowSeconds_ = 0.0;  // another rule, of a weight not yet known
+            row_ = 0;           // (a go of the last rule left part-way is dropped)
             pass_ = 0;
-            step(gpu, job, true);
+            step(gpu, job, true, lot, deadline);
+            settlingLeft_ = job.settlingPasses;
         }
-        const int settling = carried ? std::min(job.settlingPasses, kCarriedPasses) : job.settlingPasses;
-        for (int i = 0; i < settling; ++i) step(gpu, job, false);
-        gpu.finish();  // so that the time this took is known before any counting is begun
         placed_ = true;
         settledNow = true;
-        // A saved picture starts every tile from these same points: kept, so that settling them is
-        // paid for once and not at every tile.
-        if (restart) {
-            if (!settled_) settled_ = gpu.createTexture(kSide, kSide, DXGI_FORMAT_R32G32B32A32_FLOAT);
-            if (!settled_) return false;
-            gpu.context()->CopyResource(settled_.texture.Get(), places_[now_].texture.Get());
-            settledPass_ = pass_;
-        }
     } else if (again && restart) {
         gpu.context()->CopyResource(places_[now_].texture.Get(), settled_.texture.Get());
         pass_ = settledPass_;  // (a rule that throws dice throws the same ones again)
+        row_ = 0;
+        settlingLeft_ = 0;
     }
     if (again) {
         const float nothing[4] = {0.0f, 0.0f, 0.0f, 0.0f};
@@ -211,6 +280,24 @@ bool CountCanvas::count(Gpu& gpu, const CountJob& job, const View2D& view, int w
     const double pixel = view.height / height;
     const double wanted = std::min(kEnough * boxArea_ / (pixel * pixel), kMostPoints);
     wanted_ = std::ceil(std::max(wanted, kPointsAPass) / kPointsAPass) * kPointsAPass;
+    // The goes the points are given before anything is counted. (On slow graphics, under a heavy
+    // rule, they can take more calls than one: nothing is counted until they are done.)
+    if (settlingLeft_ > 0 || settledNow) {
+        while (settlingLeft_ > 0) {
+            if (step(gpu, job, false, lot, deadline) == Stepped::PartWay) return !gpu.lost();
+            --settlingLeft_;
+        }
+        gpu.finish();  // so that the time this took is known before any counting is begun
+        owed_ = 0.0;
+        // A saved picture starts every tile from these same points: kept, so that settling them is
+        // paid for once and not at every tile.
+        if (restart) {
+            if (!settled_) settled_ = gpu.createTexture(kSide, kSide, DXGI_FORMAT_R32G32B32A32_FLOAT);
+            if (!settled_) return false;
+            gpu.context()->CopyResource(settled_.texture.Get(), places_[now_].texture.Get());
+            settledPass_ = pass_;
+        }
+    }
     if (points_ >= wanted_) return !gpu.lost();
 
     ViewConstants constants{};
@@ -230,14 +317,24 @@ bool CountCanvas::count(Gpu& gpu, const CountJob& job, const View2D& view, int w
     gpu.setConstants(viewConstants_.Get(), &constants, sizeof(constants));
 
     ID3D11DeviceContext* device = gpu.context();
-    budget = std::min(std::max(budget, 0.001), 1.0);
     double took = 0.0;  // how long the last round took: the next is not begun unless there is time for it
+    bool partWay = false;
     do {
         const double remaining = (wanted_ - points_) / kPointsAPass;
-        const int passes = static_cast<int>(std::min<double>(passesAtOnce_, remaining));
+        int passes = static_cast<int>(std::min<double>(passesAtOnce_, remaining));
+        // (No more goes at once than the graphics are thought to get through in kLotSeconds.)
+        if (!gpu.software() && rowSeconds_ > 0.0)
+            passes = static_cast<int>(std::min<double>(passes, std::max(kLotSeconds / (rowSeconds_ * kSide), 1.0)));
         const double began = seconds();
-        for (int i = 0; i < passes; ++i) {
-            step(gpu, job, false);
+        bool anyInStrips = false;
+        int done = 0;
+        for (; done < passes; ++done) {
+            const Stepped stepped = step(gpu, job, false, lot, deadline);
+            if (stepped != Stepped::Whole) anyInStrips = true;
+            if (stepped == Stepped::PartWay) {
+                partWay = true;  // the rest of this go, and its counting, at the next call
+                break;
+            }
             ID3D11Buffer* buffer = viewConstants_.Get();
             device->VSSetConstantBuffers(0, 1, &buffer);
             ID3D11ShaderResourceView* places = places_[now_].resource.Get();
@@ -248,12 +345,17 @@ bool CountCanvas::count(Gpu& gpu, const CountJob& job, const View2D& view, int w
             device->VSSetShaderResources(0, 1, &none);
         }
         gpu.finish();
-        points_ += passes * kPointsAPass;
+        owed_ = 0.0;
+        points_ += done * kPointsAPass;
+        if (done == 0) break;
         // Aim for a few rounds of this in the time allowed, so that it is not overrun by much.
         took = std::max(seconds() - began, 1e-5);
-        const double aim = passes * (budget / 4.0) / took;
+        // How long a go takes, counting and all, for the next round. (Not from a round that was
+        // waited for strip by strip: its strips have said.)
+        if (!anyInStrips) rowSeconds_ = std::max(gpu.lastWait(), took) / done / kSide;
+        const double aim = done * (budget / 4.0) / took;
         passesAtOnce_ = static_cast<int>(std::min(std::max(aim, 1.0), std::min(passesAtOnce_ * 2.0, 256.0)));
-    } while (points_ < wanted_ && seconds() - start + took < budget && !gpu.lost());
+    } while (!partWay && points_ < wanted_ && seconds() - start + took < budget && !gpu.lost());
     return !gpu.lost();
 }
 
@@ -343,9 +445,9 @@ Drawn CountCanvas::render(RenderContext& context, const CountJob& job, const Vie
 
 bool CountCanvas::field(RenderContext& context, const CountJob& job, const View2D& view, int width, int height, std::vector<float>& field) {
     if (width <= 0 || height <= 0 || !ready(context, job)) return false;
-    for (int i = 0; i < 100000; ++i) {
+    // (Every call gets further, if only by one strip of one go on slow graphics: it ends.)
+    for (int i = 0; points_ < wanted_ || i == 0; ++i) {
         if (!count(context.gpu, job, view, width, height, 0.05, i == 0)) return false;
-        if (points_ >= wanted_) break;
     }
     std::vector<uint8_t> bytes;
     const size_t pixels = static_cast<size_t>(width) * height;

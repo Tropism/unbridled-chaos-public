@@ -91,6 +91,7 @@ Ui::~Ui() {
     if (window_) window_->setMessageHook(nullptr);
     thumbnails_.clear();
     strips_.clear();
+    disownUnmadeTextures();
     ImGui_ImplDX11_Shutdown();
     ImGui_ImplWin32_Shutdown();
     ImGui::DestroyContext();
@@ -326,9 +327,27 @@ void Ui::overlay(const UiOverlay& overlay) {
 void Ui::draw(ID3D11RenderTargetView* target) {
     ImDrawData* built = ImGui::GetDrawData();  // null until a first frame has been built
     if (!target || !built) return;
+    // A driver that has given out makes nothing it is asked for, and the library does not look.
+    // (The program is about to start itself again, or to close.)
+    if (unmade_ || gpu_->lost() || FAILED(gpu_->device()->GetDeviceRemovedReason())) return;
     gpu_->context()->OMSetRenderTargets(1, &target, nullptr);
     ImGui_ImplDX11_RenderDrawData(built);
     gpu_->context()->OMSetRenderTargets(0, nullptr, nullptr);
+    // (It can still give out between that look and the drawing.)
+    if (disownUnmadeTextures() > 0) {
+        unmade_ = true;
+        uc::log::warn("panels: the graphics did not make a texture the panels need; they are not drawn again");
+    }
+}
+
+int Ui::disownUnmadeTextures() {
+    int found = 0;
+    for (ImTextureData* texture : ImGui::GetPlatformIO().Textures) {
+        if (!texture->BackendUserData || texture->TexID != ImTextureID_Invalid) continue;
+        texture->BackendUserData = nullptr;
+        ++found;
+    }
+    return found;
 }
 
 void Ui::closeLists() {

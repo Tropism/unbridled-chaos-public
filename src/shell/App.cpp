@@ -2150,6 +2150,10 @@ int runApp(const AppOptions& options) {
             const uc::Drawn result = drawAll(gpu.backBuffer(), frosted, moved || reshaping, kSharpenSeconds);
             unfinished = result == uc::Drawn::Unfinished;
             failed = result == uc::Drawn::Failed;  // tried again when a shader is reloaded or anything else changes
+            // (Asked to, the graphics are waited for, so that how long this frame's drawing kept
+            // them busy is timed: Gpu's log lines say the longest. A frame is otherwise sent and
+            // left, and a module that drew too much in one would show only by stopping the driver.)
+            if (options.timeFrames) gpu.finish();
             const double drawn = seconds() - frameStart;
             const bool shown = gpu.present();
             redraw = !shown;  // a frame Windows did not show (the PC is locked, say) is owed again

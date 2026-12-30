@@ -233,6 +233,35 @@ DirectX 11 has a second way, or a plain refusal that leaves the rest working.
   is let run until its first pass has been shown before it is dropped for the view as it is
   by then, so the picture follows a pass behind. The Mandelbrot family's
   deep zoom goes this way too (`DeepPixel.h` is its shader in C++, reading the same path).
+- **Graphics that are slow.** Windows stops a graphics driver that one lot of drawing keeps
+  busy for two seconds, and the program loses its picture with it. A draw cannot be
+  interrupted and takes at least as long as its slowest pixel, and the graphics built into a
+  processor get through about a twentieth of what a fast card does in a second (though one
+  pixel alone is no slower on them). So nothing is sent by what suits a fast card:
+  - `Gpu::finish` times every wait (`lastWait`, `longestWait`; the log says the longest as
+    the program closes), and `Gpu::goesASecond` and `secondsAGo` measure the adapter once, with
+    a small loop of their own, the first time a picture needs to know. The measure has to
+    hold while other programs use the same graphics (a draw then waits its turn): it goes on
+    until fourfold the goes take fourfold the time twice running, and one copy of the
+    program measures at a time.
+  - `FieldCanvas` sends no lot, and cuts no piece, larger than the adapter can do in a quarter
+    of a second by that measure. Where one pixel alone would take well over a second
+    (`FieldCanvas::tooHeavy`: a million iterations of a high power, deep), the Mandelbrot
+    family leaves the picture to the processor, by the routes above.
+  - A picture that draws for itself with a heavy pixel shader (the Mandelbulb's and the
+    forged landscapes' lines of sight) sends it with `Gpu::drawRectInBands`: bands of rows,
+    each waited for and timed, never more than a sixteenth of the picture, and fewer rows
+    where the heaviest row seen says so. The caller keeps that row's time beside its target.
+  - `CountCanvas` does a go of a rule whose weight it does not yet know, or knows to be
+    heavy, in strips of rows, each waited for and timed and sized by the last. A go in strips
+    that is not done when a window's frame is up is carried on by the next frame, so the
+    panels go on answering. The picture is the same to the last bit (a test builds it both
+    ways).
+  - `tools/sweep.ps1` opens every scene in a window on a named adapter, with `--time-frames`
+    so that whole frames are timed too, and lists what stopped a driver or came within half
+    of the two seconds. Nothing in the tests does this: they draw to files, on the fastest
+    adapter. `UC_PRETEND=slow-graphics` makes an adapter out to be a hundred times slower by
+    every time measured of it, which is how the tests reach the strips and the small lots.
 - **Runs the graphics cannot follow.** The bifurcation diagram is no field: it keeps runs of a
   rule in double precision on the card. Without double precision it keeps them in memory and
   follows them on the processor (`advance`, which is `step.hlsl` and `points.hlsl` over
@@ -252,7 +281,11 @@ DirectX 11 has a second way, or a plain refusal that leaves the rest working.
   truly cannot be done another way.
 - **A driver that stops.** A Direct3D device that is lost cannot be mended in place without
   every module making everything again, so the shell saves the scene and starts the program
-  afresh at it, once; a second loss within a minute ends with an explanation.
+  afresh at it, once; a second loss within a minute ends with an explanation. (Dear ImGui's
+  Direct3D code does not look at whether the graphics made what it asked for, and frees what
+  it holds without looking: `Ui::draw` draws nothing on a driver that has stopped, and
+  `Ui::disownUnmadeTextures` takes a texture that was never made out of its hands. Without
+  that, a driver that stopped before the first frame was shown ended in a crash.)
 - **Pretending.** `UC_PRETEND` makes `Gpu::create` report less than is there, so that all of
   the above is tested on a PC that lacks none of it. It is kept honest by `ShaderLibrary`,
   which is told what the graphics say they can do, asks each compiled shader what it

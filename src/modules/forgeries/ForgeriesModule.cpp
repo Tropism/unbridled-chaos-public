@@ -334,7 +334,8 @@ public:
         frame.height = height;
         const Shot shot = shotFor(scene, frame);
         Texture seen = context.gpu.createTexture(width, height, DXGI_FORMAT_R32G32B32A32_FLOAT);
-        if (!seen || !see(context, shot, 0, seen, true)) return false;
+        double heaviestRow = 0.0;
+        if (!seen || !see(context, shot, 0, seen, true, heaviestRow)) return false;
         std::vector<uint8_t> bytes;
         if (!context.gpu.read(seen, bytes)) return false;
         field.resize(static_cast<size_t>(width) * height);
@@ -350,6 +351,7 @@ public:
             canvas.seen = gpu.createTexture(frame.width, frame.height, DXGI_FORMAT_R32G32B32A32_FLOAT);
             canvas.added = gpu.createTexture(frame.width, frame.height, DXGI_FORMAT_R16G16B16A16_FLOAT);
             canvas.key.clear();
+            canvas.heaviestRow = 0.0;
             if (!canvas.seen || !canvas.added) return Drawn::Failed;
         }
         const std::string paletteKeyNow = paletteKey(scene.colour);
@@ -412,7 +414,7 @@ public:
             if (canvas.samples >= wanted) break;
             const int sample = (canvas.start + canvas.samples) % kSamples;
             if (canvas.holds != sample) {
-                if (!see(context, shot, sample, canvas.seen, false)) return Drawn::Failed;
+                if (!see(context, shot, sample, canvas.seen, false, canvas.heaviestRow)) return Drawn::Failed;
                 canvas.holds = sample;
             }
             if (canvas.samples == 0) {
@@ -448,10 +450,11 @@ private:
         Texture seen;   // what land.hlsl made of the latest sample
         Texture added;  // the samples' colours, added up
         std::string key, colourKey;
-        int samples = 0;       // how many are added up
-        int holds = -1;        // which sample `seen` is of
-        int start = 0;         // which sample the adding up began with
-        bool changed = false;  // the last call was for a different picture from the one before it
+        int samples = 0;           // how many are added up
+        int holds = -1;            // which sample `seen` is of
+        int start = 0;             // which sample the adding up began with
+        bool changed = false;      // the last call was for a different picture from the one before it
+        double heaviestRow = 0.0;  // the most seconds a row of `seen` took the graphics (Gpu::drawRectInBands)
     };
 
     // The view's height as the camera keeps to it: no closer than leaves it outside what it looks at.
@@ -598,7 +601,7 @@ private:
     }
 
     // Runs land.hlsl for one sample of the picture, into `seen`.
-    bool see(RenderContext& context, const Shot& shot, int sampleIndex, const Texture& seen, bool field) {
+    bool see(RenderContext& context, const Shot& shot, int sampleIndex, const Texture& seen, bool field, double& heaviestRow) {
         Gpu& gpu = context.gpu;
         ID3D11DeviceContext* device = gpu.context();
         ForgeConstants constants = shot.constants;
@@ -621,7 +624,8 @@ private:
             device->PSSetShaderResources(0, 1, &table);
         }
         PixelShader* shader = field ? seeField_[shot.kind] : see_[shot.kind];
-        gpu.drawRect(seen.target.Get(), {0, 0, seen.width, seen.height}, shader->shader.Get());
+        // (In bands, each waited for: a line of sight is heavy, and how heavy goes by the place.)
+        gpu.drawRectInBands(seen.target.Get(), {0, 0, seen.width, seen.height}, shader->shader.Get(), heaviestRow);
         device->PSSetShaderResources(0, 1, &none);
         return !gpu.lost();
     }

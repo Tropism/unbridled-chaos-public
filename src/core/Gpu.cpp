@@ -5,8 +5,12 @@
 
 #include <d3dcompiler.h>
 
+#include <algorithm>
+#include <chrono>
 #include <cstring>
 #include <cwctype>
+#include <map>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -19,6 +23,25 @@ const char kFullscreenVs[] =
     "float4 main(uint id : SV_VertexID) : SV_Position {\n"
     "    return float4(id == 1 ? 3.0 : -1.0, id == 2 ? -3.0 : 1.0, 0.0, 1.0);\n"
     "}\n";
+
+// A loop a pixel shader cannot shorten or work out beforehand, for measuring how fast these
+// graphics get through one: z squared plus c for a c that never flies away, `goes` times over.
+const char kPacePs[] =
+    "cbuffer Pace : register(b0) { uint goes; uint spare0; uint spare1; uint spare2; };\n"
+    "float4 main(float4 position : SV_Position) : SV_Target {\n"
+    "    REAL cx = -0.1 + position.x * 1.0e-7, cy = 0.1 + position.y * 1.0e-7;\n"
+    "    REAL x = 0.0, y = 0.0;\n"
+    "    [loop] for (uint i = 0; i < goes; ++i) {\n"
+    "        REAL next = x * x - y * y + cx;\n"
+    "        y = 2.0 * x * y + cy;\n"
+    "        x = next;\n"
+    "    }\n"
+    "    return float4((float)x, (float)y, 0.0, 1.0);\n"
+    "}\n";
+
+double clockSeconds() {
+    return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
 
 int bytesPerPixel(DXGI_FORMAT format) {
     switch (format) {
@@ -57,6 +80,10 @@ std::wstring lowered(std::wstring text) {
 }  // namespace
 
 Gpu::~Gpu() {
+    // (For trials on slow graphics: how near anything came to the two seconds at which Windows
+    // stops a driver.)
+    if (longestWait_ >= 0.25 && slower_ == 1.0)
+        log::info("graphics: the longest that one lot of drawing kept the graphics busy was %.2f s", longestWait_);
     if (context_) context_->ClearState();
     if (frameWaitable_) CloseHandle(frameWaitable_);
     if (fenceEvent_) CloseHandle(fenceEvent_);
@@ -76,7 +103,8 @@ bool Gpu::create(HWND hwnd, bool debugLayer) {
     // commas, of "no-doubles", "no-extended-doubles", "no-hardware" (no graphics adapter but
     // Windows' software one), "no-graphics" (none at all), "lost-after=SECONDS" (the graphics
     // driver gives out that long after starting; the app does not pass this one on to the run
-    // it starts in its place) and "lost-again-after=SECONDS" (which it does).
+    // it starts in its place) and "lost-again-after=SECONDS" (which it does), and "slow-graphics"
+    // (graphics a hundred times slower than they are, by every time measured of them).
     const std::wstring pretend = L"," + lowered(environment(L"UC_PRETEND")) + L",";
     auto pretends = [&pretend](const wchar_t* what) { return pretend.find(std::wstring(L",") + what + L",") != std::wstring::npos; };
     const bool noHardware = pretends(L"no-hardware") || pretends(L"no-graphics");
@@ -193,6 +221,9 @@ bool Gpu::create(HWND hwnd, bool debugLayer) {
                        more.ExtendedDoublesShaderInstructions;
     if (pretends(L"no-doubles")) doubles_ = extendedDoubles_ = false;
     if (pretends(L"no-extended-doubles")) extendedDoubles_ = false;
+    // (Graphics a hundred times slower than they are: every time measured of them is taken to be
+    // that much longer, so that what is done for slow graphics can be tried on fast ones.)
+    if (pretends(L"slow-graphics")) slower_ = 100.0;
     for (const wchar_t* token : {L",lost-after=", L",lost-again-after="}) {
         const size_t found = pretend.find(token);
         if (found != std::wstring::npos)
@@ -441,6 +472,34 @@ void Gpu::drawRect(ID3D11RenderTargetView* target, const PixelRect& rect, ID3D11
     context_->OMSetRenderTargets(0, nullptr, nullptr);
 }
 
+int Gpu::bandRows(int height, int left, double heaviestRow) {
+    // A band is what the heaviest row seen says takes a quarter of a second, and never more
+    // than a sixteenth of the picture (or sixteen rows): the rows are far from as heavy as each
+    // other (sky, then the thing looked at), so the rows drawn so far say little about the next.
+    const double kLot = 0.25;
+    int rows = std::max(16, (height + 15) / 16);
+    if (heaviestRow > 0.0) rows = static_cast<int>(std::min<double>(rows, std::max(kLot / heaviestRow, 1.0)));
+    return std::max(1, std::min(rows, left));
+}
+
+void Gpu::drawRectInBands(ID3D11RenderTargetView* target, const PixelRect& rect, ID3D11PixelShader* shader, double& heaviestRow) {
+    if (software_) {
+        drawRect(target, rect, shader);
+        return;
+    }
+    finish();  // (so that a band's time is its own)
+    double heaviest = heaviestRow, seen = 0.0;
+    for (int top = rect.top; top < rect.bottom && !lost();) {
+        const int rows = bandRows(rect.height(), rect.bottom - top, heaviest);
+        drawRect(target, {rect.left, top, rect.right, top + rows}, shader);
+        finish();
+        seen = std::max(seen, lastWait_ / rows);
+        heaviest = std::max(heaviest, seen);
+        top += rows;
+    }
+    heaviestRow = seen;
+}
+
 PointBuffer Gpu::createPoints(size_t count) {
     PointBuffer points;
     if (count == 0 || count > 0x7FFFFFFu) return points;
@@ -532,6 +591,18 @@ void Gpu::setConstants(ID3D11Buffer* buffer, const void* data, size_t bytes) {
 }
 
 void Gpu::finish() {
+    const double began = clockSeconds();
+    // How long the wait was is kept: it is how long the graphics were busy with what they had been
+    // sent, which Windows will not have be two seconds. A wait of half that is said in the log, the
+    // first and each time a longer one comes, so that a picture too heavy for some graphics shows
+    // up in a trial before it stops somebody's driver. (Not Windows' software graphics, which
+    // nothing stops.)
+    auto waited = [this, began]() {
+        lastWait_ = (clockSeconds() - began) * slower_;
+        if (!software_ && slower_ == 1.0 && lastWait_ > 1.0 && lastWait_ > 1.25 * longestWait_)
+            log::info("graphics: slow: one lot of drawing kept the graphics busy for %.1f s (Windows stops a driver at 2)", lastWait_);
+        longestWait_ = std::max(longestWait_, lastWait_);
+    };
     if (fence_) {
         ++fenceValue_;
         if (SUCCEEDED(fenceContext_->Signal(fence_.Get(), fenceValue_)) &&
@@ -542,6 +613,7 @@ void Gpu::finish() {
             // such watchdog and is simply slow: it is given two minutes.)
             if (WaitForSingleObject(fenceEvent_, software_ ? 120000 : 10000) != WAIT_OBJECT_0 || FAILED(device_->GetDeviceRemovedReason()))
                 lost_ = true;
+            waited();
             return;
         }
         fence_.Reset();  // not usable after all: fall back to asking over and over
@@ -550,13 +622,126 @@ void Gpu::finish() {
     BOOL done = FALSE;
     for (;;) {
         HRESULT hr = context_->GetData(finishQuery_.Get(), &done, sizeof(done), 0);
-        if (hr == S_OK && done) return;
+        if (hr == S_OK && done) break;
         if (FAILED(hr)) {  // the device is gone: there is nothing to wait for
             lost_ = true;
-            return;
+            break;
         }
         YieldProcessor();
     }
+    waited();
+}
+
+double Gpu::secondsAGo() {
+    measurePace();
+    return secondsAGo_;
+}
+
+double Gpu::goesASecond() {
+    measurePace();
+    return goesASecond_;
+}
+
+void Gpu::measurePace() {
+    if (paceMeasured_) return;
+    paceMeasured_ = true;  // (asked once only, however it goes)
+    if (!device_ || lost()) return;
+    // (An adapter is as fast the next time it is opened in this run of the program as it was the
+    // first: measured once. The tests open the graphics hundreds of times.)
+    static std::mutex guard;
+    static std::map<std::string, std::pair<double, double>> known;
+    // (Graphics made out to be slower are measured as they are, and the answers made out slower.)
+    const std::string key = adapterName_ + (doubles_ ? "|d" : "|f");
+    {
+        std::lock_guard<std::mutex> lock(guard);
+        const auto found = known.find(key);
+        if (found != known.end()) {
+            secondsAGo_ = found->second.first * slower_;
+            goesASecond_ = found->second.second / slower_;
+            return;
+        }
+    }
+    const D3D_SHADER_MACRO defines[] = {{"REAL", doubles_ ? "double" : "float"}, {nullptr, nullptr}};
+    ComPtr<ID3DBlob> code, errors;
+    ComPtr<ID3D11PixelShader> shader;
+    HRESULT hr = D3DCompile(kPacePs, sizeof(kPacePs) - 1, "pace", defines, nullptr, "main", "ps_5_0", 0, 0, &code, &errors);
+    if (SUCCEEDED(hr)) hr = device_->CreatePixelShader(code->GetBufferPointer(), code->GetBufferSize(), nullptr, &shader);
+    const int kWide = 256;
+    Texture target = createTexture(kWide, kWide, DXGI_FORMAT_R32G32B32A32_FLOAT);
+    ComPtr<ID3D11Buffer> constants = createConstants(16);
+    if (FAILED(hr) || !target || !constants) {
+        log::warn("graphics: how fast these graphics are could not be measured: %s", hrToString(hr).c_str());
+        return;
+    }
+    auto timed = [&](int side, uint32_t goes) {
+        const uint32_t numbers[4] = {goes, 0, 0, 0};
+        setConstants(constants.Get(), numbers, sizeof(numbers));
+        ID3D11Buffer* buffer = constants.Get();
+        context_->PSSetConstantBuffers(0, 1, &buffer);
+        finish();  // (nothing of anybody else's is timed with it)
+        const double began = clockSeconds();
+        drawRect(target.target.Get(), {0, 0, side, side}, shader.Get());
+        finish();
+        return std::max(clockSeconds() - began, 1e-7);
+    };
+    auto quickest = [&](int side, uint32_t goes, int tries) {
+        double best = timed(side, goes);
+        for (int i = 1; i < tries && !lost(); ++i) best = std::min(best, timed(side, goes));
+        return best;
+    };
+    // One copy of the program measures at a time (two measuring at once time each other's
+    // draws): a few seconds' wait at most, and then it measures regardless.
+    struct Turn {
+        HANDLE mutex = CreateMutexW(nullptr, FALSE, L"Local\\UnbridledChaos.measuring");
+        bool mine = false;
+        Turn() {
+            if (!mutex) return;
+            const DWORD waited = WaitForSingleObject(mutex, 5000);
+            mine = waited == WAIT_OBJECT_0 || waited == WAIT_ABANDONED;
+        }
+        ~Turn() {
+            if (mutex && mine) ReleaseMutex(mutex);
+            if (mutex) CloseHandle(mutex);
+        }
+    } turn;
+    // For each size: a first draw to have the driver ready, then four times the goes at a time,
+    // each time the quickest of three tries, until a draw takes a fiftieth of a second and
+    // the last two fourfolds of goes each took about four times as long. That second rule is
+    // there for other programs using the graphics: a draw then waits its turn, by anything
+    // up to tenths of a second, and a wait taken for work once stopped this at 64 goes and
+    // made the graphics out six thousand times slower than they are. Waiting does not grow
+    // with the goes; work does. If it never comes out so (a draw is not let pass a sixth of a
+    // second, to stay far from the two at which Windows steps in), the last time is used: too
+    // slow if anything, which is the safe side. A time is never made shorter than it was
+    // measured, so the answer is never faster than the graphics are. Seconds a go.
+    auto measured = [&](int side) {
+        timed(side, 4);
+        const auto fourfold = [](double more, double fewer) { return more >= 3.0 * fewer && more <= 5.5 * fewer; };
+        uint32_t goes = 64;
+        double third = quickest(side, goes / 16, 3), second = quickest(side, goes / 4, 3), took = quickest(side, goes, 3);
+        while ((took < 0.02 || !fourfold(took, second) || !fourfold(second, third)) && took < 0.16 && goes < 16000000u && !lost()) {
+            goes *= 4;
+            third = second;
+            second = took;
+            took = quickest(side, goes, 3);
+        }
+        took = std::min(took, quickest(side, goes, 2));
+        return took / goes;
+    };
+    const double alone = measured(4);
+    const double many = measured(kWide);
+    context_->OMSetRenderTargets(0, nullptr, nullptr);  // (the texture drawn into is about to go)
+    if (lost()) return;
+    const double goesASecond = static_cast<double>(kWide) * kWide / many;
+    secondsAGo_ = alone * slower_;
+    goesASecond_ = goesASecond / slower_;
+    {
+        std::lock_guard<std::mutex> lock(guard);
+        known[key] = {alone, goesASecond};
+    }
+    log::info(
+        "graphics: speed: a go of a shader's loop takes %.0f thousand-millionths of a second in one pixel; %.2g goes a second in many",
+        secondsAGo_ * 1e9, goesASecond_);
 }
 
 bool Gpu::read(const Texture& texture, std::vector<uint8_t>& bytes) {

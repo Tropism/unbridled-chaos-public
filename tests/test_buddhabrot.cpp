@@ -1,10 +1,12 @@
 // The Buddhabrot: the sums, and the picture the graphics card builds up against the same thing
 // counted on the processor.
+#include "Environment.h"
 #include "FieldCheck.h"
 #include "Heavy.h"
 #include "buddhabrot/Orbits.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <random>
 #include <string>
@@ -270,6 +272,71 @@ TEST_CASE("buddhabrot: turned upright it is the same picture, turned") {
     REQUIRE(total > 0.0);
     MESSAGE("turned: apart by " << apart / total << " of the whole");
     CHECK(apart / total < 0.005);
+}
+
+TEST_CASE("buddhabrot: built up in strips over many short frames, it is the picture built up in one go") {
+    if (leftToAGraphicsCard()) return;
+    // On slow graphics a go of the rule is too much to send at once (Windows stops a driver that
+    // one lot of drawing keeps busy for two seconds), so it is done in strips, and a window's
+    // frame leaves it part-way to be carried on by the next. Made out to be a hundred times
+    // slower than they are, these graphics do it that way: the picture must be the very same.
+    const int width = 160, height = 120;
+    struct Built {
+        std::vector<uint8_t> pixels;
+        std::vector<float> field;
+        int calls = 0;
+        bool software = false;
+    };
+    const auto build = [&](const wchar_t* pretend, double budget) {
+        Built built;
+        Environment as(L"UC_PRETEND", pretend);
+        Graphics graphics;
+        uc::RenderContext context{graphics.gpu, graphics.shaders};
+        uc::ModuleRegistry registry;
+        uc::Module* module = buddhabrotModule(registry);
+        uc::Scene scene = module->defaultScene();
+        scene.params["longest"] = 2000.0;
+        scene.params["shortest"] = 100.0;
+        uc::Texture target = graphics.gpu.createTexture(width, height, DXGI_FORMAT_R8G8B8A8_UNORM);
+        REQUIRE(static_cast<bool>(target));
+        uc::Frame frame;
+        frame.target = target.target.Get();
+        frame.width = width;
+        frame.height = height;
+        frame.budgetSeconds = budget;
+        uc::Drawn drawn = uc::Drawn::Unfinished;
+        const auto began = std::chrono::steady_clock::now();
+        while (drawn == uc::Drawn::Unfinished && std::chrono::steady_clock::now() - began < std::chrono::seconds(300)) {
+            drawn = module->render(context, scene, frame);
+            ++built.calls;
+        }
+        REQUIRE(drawn == uc::Drawn::Finished);
+        REQUIRE(graphics.gpu.read(target, built.pixels));
+        // (And a picture going to a file, which is finished in the call that begins it.)
+        REQUIRE(module->renderField(context, scene, width, height, built.field, 1));
+        built.software = graphics.gpu.software();
+        return built;
+    };
+    const Built whole = build(nullptr, 1.0);
+    const Built strips = build(L"slow-graphics", 0.001);
+    MESSAGE("in one go: " << whole.calls << " calls; in strips: " << strips.calls);
+    REQUIRE(whole.pixels.size() == strips.pixels.size());
+    REQUIRE(whole.field.size() == strips.field.size());
+    size_t differing = 0, fieldDiffering = 0;
+    double total = 0.0;
+    for (size_t i = 0; i < whole.pixels.size(); ++i) differing += whole.pixels[i] != strips.pixels[i];
+    for (size_t i = 0; i < whole.field.size(); ++i) {
+        fieldDiffering += whole.field[i] != strips.field[i];
+        total += whole.field[i];
+    }
+    CHECK(total > 0.0);
+    CHECK(differing == 0);
+    CHECK(fieldDiffering == 0);
+    // It really was done in strips left part-way, or this proved nothing: a call that leaves no
+    // go part-way finishes one go at the least, and there are fewer than twenty goes in this
+    // picture (four before the counting, thirteen counted). (Windows' software graphics are
+    // never sent less at a time: nothing watches how long they take.)
+    if (!strips.software) CHECK(strips.calls > 100);
 }
 
 TEST_CASE("buddhabrot: the module's settings and its views") {

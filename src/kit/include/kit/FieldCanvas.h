@@ -77,6 +77,11 @@ public:
     static double finestPixel(bool doubles) { return doubles ? 4e-16 : 5e-7; }
     // Views with pixels finer than this are drawn in double precision (when there is a double shader).
     static constexpr double kSingleFinest = 2e-5;
+    // Whether a picture with this much work in its heaviest pixel is more than these graphics can
+    // be given: one pixel's sums are one draw's least, which cannot be cut smaller, and Windows
+    // stops a graphics driver that one draw keeps busy for two seconds. Such a picture is the
+    // processor's to work out (FieldJob::onProcessor). Never, on Windows' software graphics.
+    static bool tooHeavy(RenderContext& context, double costPerPixel);
 
 private:
     struct Key {
@@ -141,6 +146,7 @@ private:
     int divisor_ = 1;                // how coarse the next rough picture will be
     double ease_ = 1.0;              // how many times longer than usual this frame's moving picture may take
     Pace sharpPace_, draftPace_;     // how fast the sharp picture's pieces and the rough one's have been going
+    double most_ = 1e30;             // the most work these graphics may be sent in one lot (a window's; a saved picture's is twice it)
     PixelShader* active_ = nullptr;  // the field shader for this view's precision
     ProcessorField processor_;       // the work, for a picture the processor is working out
     bool processorShown_ = false;    // something of that work has been shown

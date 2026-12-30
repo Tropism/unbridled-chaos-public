@@ -20,7 +20,7 @@ namespace {
 
 const char kUsage[] =
     "UnbridledChaos.exe [--scene FILE] [--fullscreen] [--panels auto|always|hidden] [--data FOLDER]\n"
-    "                   [--run-seconds S] [--screenshot FILE] [--background]\n"
+    "                   [--run-seconds S] [--screenshot FILE] [--background] [--time-frames]\n"
     "UnbridledChaos.exe --render SCENE --out FILE [--size WxH] [--samples N] [--thumbnail WxH]\n"
     "UnbridledChaos.exe --video SCENE --out FILE [--size WxH] [--samples N] [--seconds S] [--fps N]\n"
     "UnbridledChaos.exe --compare FILE --with FILE [--tolerance N]\n"
@@ -34,6 +34,8 @@ const char kUsage[] =
     "--run-seconds S    quit automatically after S seconds\n"
     "--screenshot FILE  on quitting, save what was on screen (the picture and the panels) as a PNG\n"
     "--background       open behind other windows and leave the keyboard alone (for automated runs)\n"
+    "--time-frames      wait for the graphics after every frame, so that the log says how long the heaviest\n"
+    "                   one kept them busy (for tools\\sweep.ps1; Windows stops a driver at two seconds)\n"
     "--render SCENE     draw a scene file to a PNG without opening a window, then exit\n"
     "--out FILE         with --render: the PNG to write\n"
     "--size WxH         with --render: the picture's size in pixels (default 1280x720); any size, a poster included\n"
@@ -98,6 +100,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     AppOptions app;
     app.fullscreen = args.flag(L"--fullscreen");
     app.background = args.flag(L"--background");
+    app.timeFrames = args.flag(L"--time-frames");
     app.recovered = recovered.has_value();
     app.sceneFile = args.value(L"--scene").value_or(L"");
     app.screenshotFile = args.value(L"--screenshot").value_or(L"");
@@ -132,7 +135,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     const bool rendering = !renderScene.empty();
     const bool filming = !videoScene.empty();
     const bool comparing = !compareA.empty();
-    const bool windowOnly = app.fullscreen || app.background || !app.sceneFile.empty() || !app.screenshotFile.empty() ||
+    const bool windowOnly = app.fullscreen || app.background || app.timeFrames || !app.sceneFile.empty() || !app.screenshotFile.empty() ||
                             app.runSeconds > 0.0 || !app.dataFolder.empty() || panels != L"auto";
     if (rendering && renderOut.empty()) args.fail(L"--render needs --out FILE");
     if (filming && renderOut.empty()) args.fail(L"--video needs --out FILE");

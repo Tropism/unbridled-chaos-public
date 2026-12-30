@@ -101,6 +101,16 @@ public:
     // is in the target's own pixels, whatever the rectangle. Texture slots and constant buffers are the
     // caller's to set beforehand.
     void drawRect(ID3D11RenderTargetView* target, const PixelRect& rect, ID3D11PixelShader* shader);
+    // The same, for a pixel shader that may be heavy (one that walks a line of sight for every
+    // pixel, say): the rectangle is drawn in bands of rows from the top down and each is waited
+    // for, so that no one lot keeps the graphics busy for long, however slow they are and
+    // however big the picture. `heaviestRow` is the caller's to keep beside the target, 0 to
+    // begin with: the most seconds a row took the last time, which sizes this time's bands.
+    // (Windows' software graphics, which nothing watches, are sent the rectangle whole.)
+    void drawRectInBands(ID3D11RenderTargetView* target, const PixelRect& rect, ID3D11PixelShader* shader, double& heaviestRow);
+    // How many rows the next of those bands has, in a rectangle `height` rows high with `left`
+    // of them to go, where the heaviest row seen took `heaviestRow` seconds (0: none seen).
+    static int bandRows(int height, int left, double heaviestRow);
     // Room for `count` points. Empty if it could not be made.
     PointBuffer createPoints(size_t count);
     // Rewrites `count` of its points, starting at point `first`, from `xyzw` (4 floats a point).
@@ -127,6 +137,26 @@ public:
     void setConstants(ID3D11Buffer* buffer, const void* data, size_t bytes);
     // Waits until the graphics card has finished everything submitted so far.
     void finish();
+    // How long the last finish() waited, and the longest any has, in seconds: how long the
+    // graphics were kept busy by what was sent to them in one go. Windows stops a graphics driver
+    // that is busy with one piece of drawing for two seconds (and the program with it), so
+    // whatever sends work to the graphics keeps each lot well under that, by what it measures
+    // here. (Windows' software graphics have no such watchdog.) Made out to be slower for a
+    // test, both are that many times longer than they were.
+    double lastWait() const { return lastWait_; }
+    double longestWait() const { return longestWait_; }
+    // How fast these graphics are at a simple loop in a pixel shader (z squared plus c, in double
+    // precision where they have it), measured the first time either is asked with a few small
+    // draws (half a second or so in all); 0 if it could not be measured.
+    //  - secondsAGo: how long one go of the loop takes in one pixel by itself. A draw takes at
+    //    least as long as its slowest pixel and cannot be interrupted or cut smaller, so this
+    //    times the goes in a picture's heaviest pixel is the least one draw of it can take.
+    //  - goesASecond: how many goes they get through in a second with tens of thousands of pixels
+    //    at once. A fast card of 2024 does about twenty times as many as the graphics built into
+    //    a processor of the same year, though one pixel alone is no quicker on it: so how much
+    //    may be sent in one lot has to go by this, and not by what suits a fast card.
+    double secondsAGo();
+    double goesASecond();
     // Fills a texture of floats (one, two or four a pixel: R32_FLOAT, R32G32_FLOAT,
     // R32G32B32A32_FLOAT) from numbers worked out on the processor, row after row with no padding.
     bool write(const Texture& texture, const float* values);
@@ -174,6 +204,13 @@ private:
     bool fellBack_ = false;
     std::string failure_;
     bool reportedPresentError_ = false;
+    double lastWait_ = 0.0;
+    double longestWait_ = 0.0;
+    void measurePace();
+    bool paceMeasured_ = false;
+    double secondsAGo_ = 0.0;
+    double goesASecond_ = 0.0;
+    double slower_ = 1.0;  // UC_PRETEND's slow-graphics: how many times slower they are made out to be
 };
 
 }  // namespace uc

@@ -183,7 +183,16 @@ public:
     float scale() const { return scale_; }
     void endFrame();
     // Draws the panels built last over `target`, which must be the size of the window's picture.
+    // (Nothing, once the graphics driver has given out.)
     void draw(ID3D11RenderTargetView* target);
+    // Dear ImGui's Direct3D code makes a texture (the letters', in the first frame drawn) without
+    // looking at whether the graphics made it, and when it is done with one releases what it
+    // holds without looking either. On a driver that gave out before the first frame was shown
+    // (a picture too heavy for the graphics) the program ended by crashing, where it should have
+    // started itself again. This takes out of the library's hands every texture it holds no
+    // picture for, and says how many there were. (For the library's context in use; a few bytes
+    // are left unfreed for each, in a program that is about to end.)
+    static int disownUnmadeTextures();
 
     // As of the last frame: the mouse is over a panel (so it is not the picture's), and the keyboard is
     // being typed into a text box (so keys are not shortcuts).
@@ -267,6 +276,7 @@ private:
     uc::Gpu* gpu_ = nullptr;
     uc::Window* window_ = nullptr;
     bool created_ = false;
+    bool unmade_ = false;  // the library was left holding a texture the graphics did not make: nothing more is drawn
     bool automated_ = false;
     float scale_ = 1.0f;  // the monitor's scaling: 1 at 100%, 1.5 at 150%
     ImFont* body_ = nullptr;

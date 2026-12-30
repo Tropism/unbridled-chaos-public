@@ -6,6 +6,7 @@
 struct AppOptions {
     bool fullscreen = false;
     bool background = false;               // open behind other windows without taking the keyboard
+    bool timeFrames = false;               // wait for the graphics after each frame, so that Gpu times it
     double runSeconds = 0.0;               // quit by itself after this long (0 = until closed)
     std::filesystem::path sceneFile;       // open with this scene (empty: the Mandelbrot set's opening view)
     std::filesystem::path screenshotFile;  // on quitting, save the picture on screen here (empty: don't)

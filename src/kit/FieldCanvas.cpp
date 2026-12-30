@@ -51,6 +51,27 @@ const double kSmallestPiece = 32.0;
 // is given lots of up to kLotWorkUnwatched.
 const double kLotWork = 4e9;
 const double kLotWorkUnwatched = 1e10;
+// Those two are what a fast card gets through in a tenth to half a second. The graphics built into
+// a processor get through a twentieth as much (measured: 2.8 against 50 thousand million goes of
+// Gpu's loop a second), and four pieces of a deep view sent to them at once kept them busy for
+// seconds: Windows stopped the driver. So a lot is also never more than these graphics can do in
+// kLotSeconds with every pixel in it running to its limit, by their own measured speed. A unit of
+// a field's work takes about as long as this many goes of that loop (measured on the fast card:
+// 4e9 units in 0.1 s, 0.2 s by the deep method, where the loop does 5e10 goes a second). A picture
+// going to a file is given twice the time, as it is twice the work on a fast card.
+const double kLotSeconds = 0.25;
+const double kGoesAUnit = 2.5;
+// A pixel by itself is slower than its share of many: a unit of its work takes about as long as
+// this many goes of the loop in one pixel (measured: a million iterations take half a second, 0.8 s
+// by the deep method at two units an iteration, where a go takes 60 thousand-millionths). A picture
+// whose heaviest pixel would take longer than kLongestPixel is not sent to the graphics at all.
+// (That is well short of Windows' two seconds, and well clear of the heaviest picture a fast card
+// has always drawn for itself, at 0.84 s by this reckoning: the speed is measured once in a run,
+// and a measure a fifth out must not change who draws that.)
+const double kLoneGoesAUnit = 7.0;
+const double kLongestPixel = 1.25;
+// The smallest piece there is, where even kSmallestPiece holds more than may be sent at once.
+const double kTiniestPiece = 4.0;
 const double kUnwatchedSeconds = 0.1;
 // A lot aims to take no less than this (shorter and the card is mostly waiting to be asked) and no
 // more than this (so that a picture being saved can still be cancelled promptly). It cannot take less
@@ -109,9 +130,13 @@ double now() {
     return static_cast<double>(t.QuadPart) / static_cast<double>(frequency.QuadPart);
 }
 
-int pieceSide(double costPerPixel) {
-    const double side = std::sqrt(kPieceWork / std::max(costPerPixel, 1.0));
-    return static_cast<int>(std::min(std::max(side, kSmallestPiece), 4096.0));
+// `most` is the most work these graphics may be sent at once: a piece holds no more than that,
+// though it is smaller than the smallest piece a fast card is given.
+int pieceSide(double costPerPixel, double most) {
+    const double cost = std::max(costPerPixel, 1.0);
+    const double side = std::max(std::sqrt(kPieceWork / cost), kSmallestPiece);
+    const double fits = std::max(std::floor(std::sqrt(most / cost)), kTiniestPiece);
+    return static_cast<int>(std::min(std::min(side, fits), 4096.0));
 }
 
 // The most pixels there can be in one piece of a job's picture.
@@ -173,6 +198,10 @@ bool FieldCanvas::prepare(RenderContext& context, const FieldJob& job) {
     const bool doubles = job.shaderDouble && gpu.doubles() && job.view.pixelSize(job.height) < kSingleFinest;
     active_ = doubles ? job.shaderDouble : job.shader;
     const bool fieldReady = job.onProcessor ? true : active_ && active_->ok();
+    // How much these graphics may be sent in one lot. (Windows' software graphics have nothing
+    // watching how long they take; graphics whose speed could not be measured are taken to be fast.)
+    const double goes = gpu.software() ? 0.0 : gpu.goesASecond();
+    most_ = goes > 0.0 ? goes * kLotSeconds / kGoesAUnit : 1e30;
     return field_ && palette_ && viewConstants_ && passConstants_ && jobConstants_ && fieldReady && upscale_->ok() && colour_->ok();
 }
 
@@ -181,7 +210,12 @@ void FieldCanvas::startAfresh(const FieldJob& job) {
     needDraft_ = true;
     untouched_ = true;
     sharpenSeconds_ = 0.0;
-    makePieces(job.width, job.height, pieceSide(job.costPerPixel), pieces_);
+    makePieces(job.width, job.height, pieceSide(job.costPerPixel, most_), pieces_);
+}
+
+bool FieldCanvas::tooHeavy(RenderContext& context, double costPerPixel) {
+    if (context.gpu.software()) return false;
+    return costPerPixel * kLoneGoesAUnit * context.gpu.secondsAGo() > kLongestPixel;
 }
 
 void FieldCanvas::setViewConstants(RenderContext& context, const FieldJob& job, int divisor) {
@@ -213,20 +247,23 @@ bool FieldCanvas::drawPieces(RenderContext& context, ID3D11RenderTargetView* tar
     if (cost > pace.cost * 1.25 || cost < pace.cost * 0.8) pace = Pace{};
     pace.cost = cost;
     const double aim = std::min(std::max(seconds, kShortestLot), kLongestLot);
+    // The most that may go at once, whatever has been learnt: what suits a fast card, or what
+    // these graphics can do in the time, whichever is less.
+    const bool unwatched = seconds >= kUnwatchedSeconds;
+    const double most = std::min(unwatched ? kLotWorkUnwatched : kLotWork, (unwatched ? 2.0 : 1.0) * most_);
     while (!pieces.empty()) {
         int lot = 1;
         if (pace.best <= 0.0) {
             // Nothing known yet. (More to begin with where time is allowed for it: at the heaviest
-            // settings a lot of four pieces takes no longer than a lot of one.)
-            lot = static_cast<int>((seconds >= kUnwatchedSeconds ? 4.0 : 1.0) * kFirstLotPixels / std::max(piecePixels, 1.0));
+            // settings a lot of four pieces takes no longer than a lot of one on a fast card.)
+            lot = static_cast<int>(std::min((unwatched ? 4.0 : 1.0) * kFirstLotPixels / std::max(piecePixels, 1.0), most / work));
         } else if (pace.sinceAlone < kAloneEvery) {
             // As much as the card has been seen to get through in the time allowed. That time is never
             // less than a piece takes all by itself, which no lot can beat: when that is the longer,
             // the lot is sized to take only a little longer than it, and the card is kept busy.
             const double within = std::max(aim, 1.3 * pace.aloneSeconds);
             // (A small lot says little about how fast a large one would go: no more than double at a time.)
-            const double lotWork =
-                std::min(std::min(pace.best * within, 2.0 * pace.lastWork), seconds >= kUnwatchedSeconds ? kLotWorkUnwatched : kLotWork);
+            const double lotWork = std::min(std::min(pace.best * within, 2.0 * pace.lastWork), most);
             lot = static_cast<int>(std::ceil(lotWork / work));
         }
         // (Otherwise it is time for a piece to go by itself again, to see how long that takes.)
@@ -297,7 +334,7 @@ void FieldCanvas::drawDraft(RenderContext& context, const FieldJob& job, double 
 
     setViewConstants(context, job, divisor);
     std::vector<PixelRect> pieces;
-    const int side = pieceSide(job.costPerPixel);
+    const int side = pieceSide(job.costPerPixel, most_);
     makePieces(width, height, side, pieces);
     const size_t total = pieces.size();
     const double start = now();
@@ -400,7 +437,7 @@ Drawn FieldCanvas::render(RenderContext& context, const FieldJob& job, const Fra
             const double start = now();
             const bool finished =
                 drawPieces(context, field_.target.Get(), pieces_, frame.moving ? kSharpTryLimit * ease_ : frame.budgetSeconds,
-                           piecePixels(job, pieceSide(job.costPerPixel)), job.costPerPixel, sharpPace_);
+                           piecePixels(job, pieceSide(job.costPerPixel, most_)), job.costPerPixel, sharpPace_);
             const double spent = now() - start;
             sharpenSeconds_ += spent;
             const double done = before > 0 ? 1.0 - static_cast<double>(pieces_.size()) / static_cast<double>(before) : 1.0;
@@ -543,7 +580,7 @@ bool FieldCanvas::renderField(RenderContext& context, const FieldJob& job, std::
         startAfresh(job);
         needDraft_ = false;
         setViewConstants(context, job, 1);
-        drawPieces(context, field_.target.Get(), pieces_, noLimit, piecePixels(job, pieceSide(job.costPerPixel)), job.costPerPixel,
+        drawPieces(context, field_.target.Get(), pieces_, noLimit, piecePixels(job, pieceSide(job.costPerPixel, most_)), job.costPerPixel,
                    sharpPace_);
         complete_ = true;
         fieldBlocks_ = 1;

@@ -624,7 +624,9 @@ private:
         // point, which is a small number, and is handed the path to look up.
         const double pixel = scene.view.pixelSize(height);
         const bool deepView = drawsDeep(recipe) && (pixel < kDeepPixel || scene.param("deep", 0.0) >= 0.5);
-        if (!deepView && !shaders.doubles && pixel < FieldCanvas::kSingleFinest) {
+        // (Or too heavy: a pixel of it by itself would keep these graphics busy for longer than
+        // Windows lets a driver be.)
+        if (!deepView && ((!shaders.doubles && pixel < FieldCanvas::kSingleFinest) || FieldCanvas::tooHeavy(context, job.costPerPixel))) {
             // Too fine for single precision, and no shader in double: the plain sums, in doubles.
             byProcessor = true;
             job.onProcessor = [recipe](double x, double y) {
@@ -672,8 +674,14 @@ private:
                 own.kept[1].worker.abandon();  // (a Julia set's, if the picture was one a moment ago)
             }
             const bool havePaths = path && (afresh || !recipe.julia);
-            ID3D11ShaderResourceView* table = havePaths && cardDoubles ? pathTable(context, own, recipe.julia) : nullptr;
-            if (!havePaths || (cardDoubles && !table)) {
+            // Each step looks the path up as well as doing its sums, and a higher power has more
+            // sums: two products for each power past the square, and one more.
+            const double deepCost = steps * (higher ? 2.0 * recipe.power - 2.0 : 2.0);
+            // The card draws it if it has double precision, and if a pixel of it is not too much
+            // for it; otherwise the processor does.
+            const bool onCard = cardDoubles && !(havePaths && FieldCanvas::tooHeavy(context, deepCost));
+            ID3D11ShaderResourceView* table = havePaths && onCard ? pathTable(context, own, recipe.julia) : nullptr;
+            if (!havePaths || (onCard && !table)) {
                 waiting = true;
                 return job;
             }
@@ -681,7 +689,7 @@ private:
             constants_.iterations = steps;
             constants_.afresh = afresh ? path->count() + 1 : 0;
             constants_.spare = path->count() + (afresh ? afresh->count() + 1 : 0);
-            if (cardDoubles) {
+            if (onCard) {
                 job.shader = job.shaderDouble = shader;
                 job.table = table;
             } else {
@@ -705,9 +713,7 @@ private:
             mix(afresh ? own.kept[1].pathId : 0);
             mix(static_cast<uint64_t>(steps));
             job.settings = mixed;
-            // Each step looks the path up as well as doing its sums, and a higher power has more
-            // sums: two products for each power past the square, and one more.
-            job.costPerPixel = steps * (higher ? 2.0 * recipe.power - 2.0 : 2.0);
+            job.costPerPixel = deepCost;
         }
         if (recipe.formula == Formula::Newton) {
             // Each root's points start a fair share further round the palette, and the few steps it

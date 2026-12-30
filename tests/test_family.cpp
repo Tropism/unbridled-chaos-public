@@ -2,10 +2,14 @@
 // and the tools that work on a single point.
 #include "mandelbrot/Formula.h"
 
+#include "Environment.h"
 #include "FieldCheck.h"
 
+#include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <complex>
+#include <cstdlib>
 #include <vector>
 
 using uc::modules::mandelbrot::escapeValue;
@@ -493,10 +497,14 @@ TEST_CASE("family: the main picture and the small one do not make each other sta
     corner.budgetSeconds = 0.0;
 
     // Turn and turn about, as the window draws them. If they shared their working space each call would
-    // start the other's picture again and neither would ever finish.
+    // start the other's picture again and neither would ever finish. (A fast card takes a few dozen
+    // calls. Graphics too slow for one pixel of this leave it to the processor, which works on
+    // between the calls: so it is a minute that is allowed, not a number of calls.)
     int mainCalls = 0, cornerCalls = 0;
     uc::Drawn mainDrawn = uc::Drawn::Unfinished, cornerDrawn = uc::Drawn::Unfinished;
-    for (int round = 0; round < 200 && (mainDrawn == uc::Drawn::Unfinished || cornerDrawn == uc::Drawn::Unfinished); ++round) {
+    const auto began = std::chrono::steady_clock::now();
+    while ((mainDrawn == uc::Drawn::Unfinished || cornerDrawn == uc::Drawn::Unfinished) &&
+           std::chrono::steady_clock::now() - began < std::chrono::seconds(60)) {
         if (mainDrawn == uc::Drawn::Unfinished) {
             mainDrawn = f.module->render(f.context, map, main);
             ++mainCalls;
@@ -649,4 +657,65 @@ TEST_CASE("family: Newton's roots are painted in different parts of the palette"
     CHECK(apart(one, two) > 100);
     CHECK(apart(two, three) > 100);
     CHECK(apart(one, three) > 100);
+}
+
+TEST_CASE("family: on slow graphics a picture is sent in smaller lots, and one too heavy for them is the processor's") {
+    // Windows stops a graphics driver that one lot of drawing keeps busy for two seconds, so a
+    // picture is cut and sent by how fast the graphics are, and where one pixel alone would
+    // take too long it is worked out on the processor. Made out to be a hundred times slower,
+    // these graphics do both; either way it is the picture they draw as they are.
+    const int width = 160, height = 90;
+    struct Drew {
+        std::vector<uint8_t> pixels;
+        bool onProcessor = false;
+        bool software = false;
+    };
+    const auto draw = [&](const wchar_t* pretend, double iterations) {
+        Drew drew;
+        Environment as(L"UC_PRETEND", pretend);
+        Family f;
+        uc::Scene scene = f.scene(0, {-0.7453, 0.1127, 1e-3});  // (close enough in for double precision)
+        scene.params["iterations"] = iterations;
+        uc::Texture target = f.graphics.gpu.createTexture(width, height, DXGI_FORMAT_R8G8B8A8_UNORM);
+        REQUIRE(static_cast<bool>(target));
+        uc::Frame frame;
+        frame.target = target.target.Get();
+        frame.width = width;
+        frame.height = height;
+        uc::Drawn drawn = uc::Drawn::Unfinished;
+        const auto began = std::chrono::steady_clock::now();
+        while (drawn == uc::Drawn::Unfinished && std::chrono::steady_clock::now() - began < std::chrono::seconds(120))
+            drawn = f.module->render(f.context, scene, frame);
+        REQUIRE(drawn == uc::Drawn::Finished);
+        REQUIRE(f.graphics.gpu.read(target, drew.pixels));
+        drew.onProcessor = f.module->onProcessor(0);
+        drew.software = f.graphics.gpu.software();
+        return drew;
+    };
+    // How many pixels are another colour (by more than a shade or two in any part).
+    const auto apart = [](const Drew& a, const Drew& b) {
+        REQUIRE(a.pixels.size() == b.pixels.size());
+        size_t count = 0;
+        for (size_t i = 0; i + 3 < a.pixels.size(); i += 4) {
+            int most = 0;
+            for (size_t part = 0; part < 3; ++part) most = std::max(most, std::abs(int(a.pixels[i + part]) - int(b.pixels[i + part])));
+            count += most > 2;
+        }
+        return count;
+    };
+    SUBCASE("light enough for a pixel: the card draws it, in smaller pieces, and it is the same to the last bit") {
+        const Drew plain = draw(nullptr, 500.0), slow = draw(L"slow-graphics", 500.0);
+        CHECK_FALSE(plain.onProcessor);
+        CHECK_FALSE(slow.onProcessor);
+        CHECK(plain.pixels == slow.pixels);
+    }
+    SUBCASE("too heavy for a pixel: the processor works it out, and says so") {
+        const Drew plain = draw(nullptr, 200000.0), slow = draw(L"slow-graphics", 200000.0);
+        CHECK_FALSE(plain.onProcessor);
+        // (Windows' software graphics are never spared: nothing watches how long they take.)
+        CHECK(slow.onProcessor == !slow.software);
+        const size_t differing = apart(plain, slow);
+        MESSAGE(differing << " of " << width * height << " pixels another colour");
+        CHECK(differing <= static_cast<size_t>(width * height / 100));
+    }
 }
